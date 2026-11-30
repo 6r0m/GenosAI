@@ -2,7 +2,7 @@
 
 **Status:** REVIEW REQUIRED
 
-- **Scope:** Shared cinematic skills, the recorded Codex-only Laniakea pilot, and its cinematic quality follow-up
+- **Scope:** Shared cinematic skills, the recorded Codex-only Laniakea pilot, and a short Laniakea study with a renderer comparison
 - **Stable documentation owner:** [Agent skills](../agents/README.md#skills)
 
 ## Contents
@@ -13,13 +13,15 @@
 - [Implementation and verification](#implementation-tasks)
 - [Laniakea pilot](#laniakea-pilot)
 - [Follow-up investigation](#follow-up-investigation)
+- [Fixed-timeline renderer comparison](#fixed-timeline-renderer-comparison)
 - [Review record](#review-record)
 
 ## Goal
 
-Plan and edit a product film around legible, authentic footage. For Laniakea, produce one cut
-from the existing native take and judge whether the release can be made easier to follow and its
-key evidence easier to read. Record what helped so editorial guidance can improve from real use.
+Plan and edit a product film around legible, authentic footage. For Laniakea, use a short study
+from the existing take to find a clearer way to present a Review finding. Compare the accepted
+study with a HyperFrames rendition of the same timeline. Record the observed quality, cost,
+and techniques that can improve the reusable editorial guidance.
 
 ## Authority register
 
@@ -59,6 +61,10 @@ key evidence easier to read. Record what helped so editorial guidance can improv
   - Effect: authorizes updating this plan. D8 covered the completed pilot. Q2 gates follow-up production.
   - Reason: the operator observed jitter, weak emphasis and possible confusion with Unreal build errors.
   - Date/source: 2026-11-30 operator follow-up.
+- **D10** Add HyperFrames to the follow-up comparison using the same prompt and timeline. Research other credible contenders and update this todo.
+  - Effect: authorizes the plan update and upstream research. Q2 gates execution. D7 still governs the recorded pilot.
+  - Reason: see whether HyperFrames produces a materially better result on the same edit.
+  - Date/source: 2026-11-30 operator follow-up.
 
 ### Operator gate
 
@@ -74,8 +80,10 @@ key evidence easier to read. Record what helped so editorial guidance can improv
 
 ## Non-goals
 
-Framework comparison, upstream skill installation, vendoring, application changes, and new
-capture are outside this pilot. Use a disposable workspace for the edit and its evidence.
+The original pilot excluded framework comparison. The D10 follow-up compares two local
+rendering routes on one beat in the existing disposable workspace. Upstream skill installation,
+vendoring, pipeline integration, new capture, application changes, and a full-film rerender
+are outside the follow-up.
 
 ## Verified evidence
 
@@ -143,9 +151,11 @@ answer which production workflow to choose. Reserve it for that decision if it a
 - [x] Freeze the pilot inputs and use one fresh Codex production session after Q1 closes.
 - [x] Review the candidate against the release and record the outcome under D6.
 - [x] Inspect the reported motion and narrative issues against the raw take, release, pilot and sample policy under D9.
-- [ ] Obtain reviewer PASS and resolve Q2 for the focused follow-up.
-- [ ] Produce the approved study and check its capture, editing and narrative against the follow-up matrix.
-- [ ] Record the full-speed review, first-watch response, production cost and technique results under D6.
+- [ ] Obtain reviewer PASS and resolve Q2 for the focused study and comparison.
+- [ ] Supply the pinned inputs and produce the FFmpeg study using the shared brief.
+- [ ] Apply the study acceptance matrix and freeze the accepted timeline for D10.
+- [ ] Render the frozen timeline in HyperFrames and compare both exports under the same rubric.
+- [ ] Record quality, first-watch response, production costs and reusable techniques under D6.
 
 ## Test-first and verification plan
 
@@ -226,7 +236,7 @@ closes under D4.
   These transitions precede editing. Their underlying cause in the live viewer, interaction
   or recording path remains unverified.
 - **Editorial emphasis.** Around 06.60–07.08 the pilot resizes and repositions the map and
-  inspector together. The same moment in the release holds the desktop steady. Enlarged
+  inspector together. The source-matched moment in the release holds the desktop steady. Enlarged
   evidence reads better in stills. The repeated reframing competes with reading, and a
   first-watch comprehension gain remains unverified.
 - **Review classification.** At Laniakea `v1.0.0`, `sample/SampleProject/review.rules.json`
@@ -245,33 +255,93 @@ performance. The ignored audit workspace holds `descent-40ms.jpg`, `fit-40ms.jpg
 
 ### Proposed next pass
 
-1. Make one short study about why Laniakea flags relay scoring's dependency on the HUD. Inside
-   a stable view of the actual Review finding, show the project rule, then direct attention to
-   `PrivateDependencyModuleNames.Add("SampleHUD")` in `SampleGameplay.Build.cs`. Let the
-   witness settle before emphasizing it.
-   Compare the same beat with the release. A full release replacement still needs all four
-   findings and full coverage from the pilot contract.
-2. Scout the existing footage first. Play the selected beat at normal speed, then inspect
-   frame by frame around navigation and emphasis boundaries. Use a settled section or a
-   deliberate cut where the recorded path adds no evidence. Keep the map stable while
-   the viewer reads. Use the existing editor and preserve the raw take, release and pilot.
-3. If the source prevents a clean proof, propose a bounded recapture of that beat. Before
-   recapturing, compare the same live move with recording off and on using the existing
-   capture route. Route a reproducible viewer defect to a separate Laniakea change. Any
-   recapture beyond the reviewed scope requires its own approval under D4.
+**Inputs.** Use `chapters/final/final.webm` from the Laniakea demo and verify its hash against
+`chapters/final/verification.json`. `final.json` records version 1.0.0, the finding at 32.403
+and its evaluated reference at 35.568. The 31.68–39.80 section shows the finding and the
+evaluated witness, with the rule details collapsed in the sampled frames. Supply the exact
+`gameplay-independent-of-presentation` rule and `PrivateDependencyModuleNames.Add("SampleHUD")`
+line as source excerpts from commit `b54b64cbdd4d707ae034de1e56bc98595eeaabb0` (`v1.0.0`).
+Check their edge, configuration and declaration against the recorded finding. Record commit,
+path, line range and hash in the private input receipt. Hand the same excerpts to both routes.
+[Tagged Review policy](https://github.com/6r0m/laniakea/blob/b54b64cbdd4d707ae034de1e56bc98595eeaabb0/sample/SampleProject/review.rules.json#L5-L10) ·
+[Tagged module declaration](https://github.com/6r0m/laniakea/blob/b54b64cbdd4d707ae034de1e56bc98595eeaabb0/sample/SampleProject/Plugins/Sample/SampleGameplay/Source/SampleGameplay/SampleGameplay.Build.cs#L11)
+
+**Shared brief.**
+
+> Make a short proof for Unreal C++ developers. Show that Laniakea flags relay scoring's HUD
+> dependency, explain why the project requires scoring to work without presentation, then guide
+> the eye to the exact dependency declaration. Keep the native view stable during the reading
+> hold. Present the supplied rule and declaration as labeled source excerpts with their
+> filenames. Use recorded footage for all product interactions. Deliver a silent 1080p,
+> 25 fps MP4 with editable source and a source-to-output timeline.
+
+Use one fresh Codex session with `cinematic-motion-design` and the existing FFmpeg route.
+Scout at 1× and step through relevant transitions. Let the skill choose exact ranges, cue
+timings and holds. Compare the same beat from the full release as context. If the source
+prevents a clean proof, record the specific gap and stop for a separate decision on recapture
+or viewer diagnosis. A full release replacement needs the original coverage of all four findings.
 
 ### Acceptance matrix
 
 | Check | Known failure or uncertainty | Required evidence |
 |---|---|---|
-| Capture continuity | Hover flicker, blank Fit frame, stepping landmarks | Watch the proof at 1× and step through named transitions. The view and its label stay in sync, landmarks move continuously where movement is needed, and evidence stays visible through the reading hold. |
+| Study continuity | Recorded motion or panel changes used in the proof | Watch at 1× and step through the transitions actually used. Labels stay in sync, movement is continuous where it carries evidence, and the witness stays visible through the reading hold. |
 | Editorial emphasis | Map and inspector reflow together as reading starts | Compare the same source beat in both cuts at 1×. One cue leads to the settled witness while surrounding context stays stable. |
-| Product accuracy | Review errors can be mistaken for Unreal build or launch failures | Trace the on-screen wording to the actual project rule and exact `Build.cs` witness. Describe the finding as an architecture policy violation. |
+| Product accuracy | Review errors can be mistaken for Unreal build or launch failures | Trace on-screen copy to the tagged source excerpts and to the recorded finding. Identify the excerpts as editorial material and the finding as a project architecture policy violation. |
 | Viewer comprehension | A legible still does not establish first-watch understanding | After one normal-speed watch, ask a fresh viewer what was flagged, why it matters and where to verify it. Record whether they recall the dependency, distinguish the policy finding from a build failure, and locate the build rule without hints. |
 
-Use the existing reproducibility and playback checks for the delivered study. Reviewer PASS
-and Q2 are required before production. Keep the study in the existing workspace and record
-the cost and observed craft results under D6.
+Record for each original defect (hover flicker, Fit blank and stale graph, stepped Legacy move)
+whether its source range and behavior were exercised. Mark omitted defects
+**NOT EXERCISED / UNVERIFIED** for full-film navigation. A stable excerpt can demonstrate
+emphasis and readability within that excerpt. Use the existing reproducibility and playback
+checks before accepting the study. Reviewer PASS and Q2 are required before either render.
+
+## Fixed-timeline renderer comparison
+
+Under D10, use the accepted FFmpeg study as the baseline. Freeze its human-readable timeline
+and use the same shared brief, skill revision, Codex model and effort, input footage, excerpts,
+copy, source ranges, output frame ranges, cue windows and total duration. Give a fresh Codex
+session the brief, inputs, timeline and HyperFrames' technical documentation. Let it realize the
+same composition with renderer-specific easing and typography within the fixed cue windows.
+Keep the FFmpeg script, scorecard and rendered baseline with the reviewer.
+
+Use a pinned HyperFrames CLI version in the disposable workspace with local Node, Chromium
+and FFmpeg. Smoke-test the exact VP8 source and 25 fps timing before making the comparison cut.
+Keep setup and rerenders local. Capture dependency and runtime versions, editable HTML, the
+render command, and hashes for both inputs and exports. This needs no shared timeline format
+or framework integration. [HyperFrames composition model](https://github.com/heygen-com/hyperframes/blob/main/docs/developers/overview.mdx) ·
+[HyperFrames CLI render options](https://github.com/heygen-com/hyperframes/blob/main/docs/packages/cli.mdx#render)
+
+Compare the two cuts with renderer labels hidden at the same delivery size and speed. Verify
+source frames, cue timing and output format before scoring. Use the pilot's moving panels as
+a check that the rubric catches competing emphasis. Record a material quality win only when
+the same beat is visibly smoother or the witness is easier to follow at 1× without losing
+accuracy. Cite its timecode and reason.
+Use a fresh viewer per cut for any first-watch comprehension comparison.
+Record setup, authoring, render and recovery time separately, plus model usage and operator
+interventions. Keep the shared editorial planning cost distinct from implementation time.
+A cost win at comparable quality and a visual quality win are different results. This
+compares two implementations of one beat. Independent timeline design and whole-film
+navigation remain unverified.
+
+### Other contenders
+
+- **Remotion** can composite and trim footage in React. It led HyperFrames in one published
+  same-source editing pilot with one talking-head clip, a different model and one judge.
+  Keep it as a future editing candidate and check license fit before any trial.
+  [Remotion media docs](https://www.remotion.dev/docs/media/video) · [License](https://www.remotion.dev/docs/license) ·
+  [Same-source experiment](https://github.com/intelligent-iterations/agentic-video-editing#what-did-the-judge-prefer)
+- **GiveMotion** reports wins on some timing and motion briefs against both frameworks.
+  The project's small, model-judged tests use frames and 10 fps strips, so they provide
+  a lead for cue animation with first-watch comprehension still unmeasured.
+  [GiveMotion experiment notes](https://github.com/givemotion/givemotion)
+- **Clipkit** reports faster renders on its own workloads. That result is a lead if
+  throughput becomes the problem. It provides no evidence about reading the Review witness.
+  [Clipkit benchmark and methodology](https://www.clipkit.dev/bench)
+
+The web scan found no comparable evidence that another tool would improve this Laniakea
+beat. Keep the planned comparison to FFmpeg and HyperFrames. Revisit a contender only when
+the results identify a specific unmet need.
 
 ## Documentation plan
 
@@ -287,11 +357,14 @@ the existing capture and browser workflows. Close the pilot after recording the 
 of reviewing the candidate against the release. If execution is blocked, record the evidence and
 leave film quality unverified. Record any technique worth trying again under D6. Repeated
 usefulness can support a later proposal to pin a reference with its provenance and license. A
-compositor limitation can support a project-level HyperFrames trial in a separately reviewed scope.
+renderer choice remains local to the Laniakea study.
 
-The pilot result remains recorded. Close the follow-up after the approved study passes the
-acceptance matrix and its evidence and cost are recorded. Keep open any cinematic or
-comprehension check that still fails or lacks evidence.
+Close the follow-up after the approved study passes its acceptance matrix, the fixed-timeline
+comparison has been judged, and the evidence and cost are recorded under D6. Record a tie or
+failed comparison as such. Keep missing cinematic or comprehension evidence open. Generalize
+only demonstrated techniques into the skill and keep project-specific findings with the
+project. The judgment covers the short study. Full-film navigation retains its own evidence
+requirements.
 
 ## Review record
 
@@ -356,3 +429,16 @@ comprehension check that still fails or lacks evidence.
   Review findings' meaning. The pilot's technical verification stands and cinematic
   acceptance remains open.
 - The focused proof and acceptance matrix are proposed for review. Q2 remains open.
+
+### 2026-11-30 - Reviewer corrections and renderer comparison
+
+- Accepted P1. Sampled the actual raw Review beat and checked the rule and declaration at
+  the recorded release tag. The isolated worker needs the two source excerpts to show the
+  exact rationale and declaration.
+- Accepted P2. The study now records which navigation defects it exercises. The earlier
+  source observations remain open outside the tested ranges.
+- The pilot shows autonomous completion once. Improvement in autonomy over a previous
+  process remains unverified without a matched run. The baked-in glitches also leave the
+  causal role of recording cadence unverified.
+- D10 adds one HyperFrames comparison after the FFmpeg study passes. The plan keeps D2 and
+  D7 intact. Reviewer PASS and Q2 remain pending for the revised scope.
