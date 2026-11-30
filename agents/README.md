@@ -79,6 +79,11 @@ Pi consumes the shared instructions and local package manifest; its provider own
 | [frontend-design](skills/frontend-design/SKILL.md) | UX/UI design, interaction, cross-screen consistency and rendered critique |
 | [web-design-review](skills/web-design-review/SKILL.md) | checking changed web-UI code against pinned interface guidelines |
 | [cinematic-capture-director](skills/cinematic-capture-director/SKILL.md) | directing and capturing footage of a real 3D world |
+| [cinematic-motion-design](skills/cinematic-motion-design/SKILL.md) | whole-film planning, editing and export review |
+
+For film work that needs new footage, the editorial brief goes to the project's capture workflow
+and source takes come back for the cut. Select capture direction for real 3D shots and browser
+mechanics for live browser interaction when the job calls for them.
 
 Skills are available for explicit invocation and for model selection based on their
 descriptions. The contract inside

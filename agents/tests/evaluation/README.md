@@ -15,6 +15,7 @@ below.
 - [Frozen subjects](#the-subject-must-not-move) and [running a scenario](#running-one)
 - [S5 relationship ownership](#s5) and [its input contract](#portable-input-contract)
 - [Frontend design](#frontend-design)
+- [Cinematic motion design](#cinematic-motion-design)
 
 ## Metrics
 
@@ -146,3 +147,26 @@ Apply the [shared metrics](#metrics) and save redacted receipts privately. Repor
 failed. An enabled skill may still be omitted or shortened in the prompt catalog, so inspect
 the worker's visible metadata before attributing missed selection to the description. Equal arms
 leave an improvement in design quality unverified.
+
+## Cinematic motion design
+
+Use fresh sessions with baseline and candidate skill catalogs. Freeze the brief, client, model,
+effort, tooling, permissions and sanitized inputs per pair. Run model comparisons with authorization
+for the selected model. Keep the other arm and rubric outside the worker's accessible inputs.
+
+| Case | What the rendered output must demonstrate |
+|---|---|
+| Live navigation through a 3D scene | The viewer can follow the route and identify the result. A continuous native passage proves movement where the brief requires it. |
+| Edit from supplied clips of a conventional app | The film makes a workflow and its result clear, with readable titles and no reliance on recapture. |
+
+Use ordinary film requests for selection and include standalone shot direction and browser-operation
+controls. Inspect which skill bodies were read and how their guidance reached the brief and cut.
+For the live navigation case, check the capture brief against the resulting takes and timeline.
+
+Review delivered exports blind to the arm label at the same size and playback speed. Rate viewer
+comprehension, spatial or task continuity, composition, pacing and title readability. Verify each
+claim against its source and reject fabricated behavior, unreadable essential evidence or exposure
+of private data. Check the rubric against a known-bad cut with an unjustified jump and an obscured
+result before rating the arms. Record the [shared metrics](#metrics), recaptures, operator
+interventions and technical export checks. Keep receipts private. Equal arms leave the quality
+improvement unverified.

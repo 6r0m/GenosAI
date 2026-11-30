@@ -60,17 +60,18 @@ authentication     the frames are of the world we asked for
 ### 1. Read the purpose before touching a camera
 
 Open the project vision and public messaging, the active release concern, and the
-accepted evidence for the worlds involved. Decide the three to five things a
-stranger must learn. Write them as sentences about the viewer, not about features.
+accepted evidence for the worlds involved. Use the supplied editorial brief when
+available. Otherwise, decide what a stranger must learn and write it as sentences
+about the viewer.
 
 Show the product's own concrete capability. Never stage something the product
 cannot do, and never imply a capability the build does not have.
 
 ### 2. Draft an editorial spine
 
-Sketch roughly a minute of beats. Mark it explicitly as a planning device, not a
-montage commitment - it exists to justify why each shot is being collected, and
-the real edit will diverge.
+When the brief already has beats, use them to scope the shot board. Otherwise,
+sketch a provisional sequence that explains why each shot is needed. For a single
+shot, the viewer question is enough.
 
 A workable default for a world-reconstruction piece:
 
@@ -150,7 +151,8 @@ converts scale into human scale.
 This is the rule most often broken, so it is stated as a hard constraint.
 
 For every 3 to 6 seconds you expect to use in an edit, capture something closer
-to 10 to 25 seconds. Establishing shots deserve 20 to 40.
+to 10 to 25 seconds. Establishing shots deserve 20 to 40. When a continuous
+passage carries the evidence, capture the whole passage with handles.
 
 Every take carries **handles**: two to three seconds of stable, usable frame
 before the useful action begins and again after it ends. An edit without handles
@@ -166,8 +168,8 @@ later; render time is not, so vary deliberately.
 | The shot must prove | Use |
 |---|---|
 | the product is real: menu, loading, gameplay, playability | real runtime capture of an actual build |
-| geography, scale, massing, controlled camera motion | Sequencer or CineCamera rendered through MRQ |
-| framing candidates, review, before-and-after | authenticated still capture in the editor |
+| geography, scale, massing, controlled camera motion | the project's rendered camera route, such as Unreal Sequencer or CineCamera through MRQ |
+| framing candidates, review, before-and-after | the project's authenticated still capture route |
 
 Never fake gameplay with an editor camera when the point of the shot is that a
 player can do it. An editor flythrough proves the world exists; it does not prove
@@ -175,20 +177,16 @@ anyone can play it. Use the right one and say which you used.
 
 ### 9. Authenticate every take
 
-The editor will happily open a fallback world and produce a beautiful,
-technically valid capture of the wrong place. That has already happened in this
-project.
+Confirm that the loaded scene and visible action match the request. Capture the
+build and scene identity from the actual capture route. For Unreal, check the
+loaded map and record sequence, camera and scalability settings where applicable.
+For a runtime session, record the scenario or starting state that identifies it.
 
-Every take records, and every take is rejected on mismatch:
-
-- the map actually loaded, compared against the map requested;
-- the sequence and camera identity;
-- duration, frame count, resolution, frame rate;
-- the output path and its hash;
-- the scalability level the capture ran at.
-
-Then look at the footage: first frame, a middle frame, and the last frame at
-minimum. MRQ producing bytes is not evidence that the bytes show anything.
+Record duration, frame count, resolution, frame rate, output path and hash. Reject
+a take on any mismatch with the requested identity or capture settings. Look at
+the first, middle and last frame at minimum, and check the section that proves the
+viewer claim. Include the source clip and useful action range with the take records
+so an editor can find the evidence.
 
 ### 10. Stop at raw
 
@@ -238,7 +236,6 @@ it.
 - Do not capture 3-second clips because the edit will use 3 seconds.
 - Do not author camera motion before approving stills.
 - Do not use an editor camera for a shot whose point is playability.
-- Do not accept a take without checking the map it actually rendered.
 - Do not build a new capture or render pipeline; use the adapters that exist and,
   if one genuinely cannot do the job, report the exact gap instead of inventing
   a parallel route.

@@ -81,6 +81,7 @@
     "agents/skills/architect/agents/openai.yaml",
     "agents/skills/architect/references/component-driven.md",
     "agents/skills/cinematic-capture-director/SKILL.md",
+    "agents/skills/cinematic-motion-design/SKILL.md",
     "agents/skills/drive-browser/SKILL.md",
     "agents/skills/drive-browser/UPSTREAM.lock",
     "agents/skills/drive-browser/references/local-setup.md",
