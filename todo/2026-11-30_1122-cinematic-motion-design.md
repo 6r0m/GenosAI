@@ -2,28 +2,31 @@
 
 **Status:** REVIEW REQUIRED
 
-- **Scope:** Shared cinematic skills, the recorded Codex-only Laniakea pilot, and a short Laniakea study with a renderer comparison
+- **Scope:** One local continuity and emphasis revision of the full Laniakea release, with prior skill trials retained as history
 - **Stable documentation owner:** [Agent skills](../agents/README.md#skills)
 
 ## Contents
 
+- [Full-release revision](#full-release-revision)
 - [Goal and authority](#goal)
 - [Evidence and architecture](#verified-evidence)
 - [Design and invariants](#decision)
 - [Implementation and verification](#implementation-tasks)
 - [Laniakea pilot](#laniakea-pilot)
-- [Follow-up investigation](#follow-up-investigation)
-- [Fixed-timeline renderer comparison](#fixed-timeline-renderer-comparison)
+- [Prior short-study investigation](#follow-up-investigation)
+- [Retired renderer comparison](#fixed-timeline-renderer-comparison)
 - [Review record](#review-record)
 
 ## Goal
 
-Plan and edit a product film around legible, authentic footage. For Laniakea, use a short study
-from the existing take to find a clearer way to present a Review finding. Compare the accepted
-study with a HyperFrames rendition of the same timeline. Record the observed quality, cost,
-and techniques that can improve the reusable editorial guidance.
+Improve the existing full Laniakea walkthrough so the viewer can follow the navigation and
+understand what the tool finds and where to verify it. Preserve the release's story, real
+product interactions, four Review findings and return to the map. Judge the revision
+against the full release and retain it only when the whole film improves.
 
 ## Authority register
+
+### Operator decisions
 
 - **D1** Evaluate the reviewer’s feedback against the system and apply valid code or documentation fixes.
   - Effect: authorizes bounded repository changes after investigation.
@@ -61,29 +64,44 @@ and techniques that can improve the reusable editorial guidance.
   - Effect: authorizes updating this plan. D8 covered the completed pilot. Q2 gates follow-up production.
   - Reason: the operator observed jitter, weak emphasis and possible confusion with Unreal build errors.
   - Date/source: 2026-11-30 operator follow-up.
-- **D10** Add HyperFrames to the follow-up comparison using the same prompt and timeline. Research other credible contenders and update this todo.
+- **D13** Return to the existing final Laniakea walkthrough as the benchmark. Record the short studies as rejected and prepare one full-release revision for review, starting with the demonstrated Fit interruption. Defer HyperFrames until the existing route has a concrete limitation.
+  - Supersedes: D10, D11 and D12 for the remaining follow-up work.
+  - Effect: authorizes this todo revision. D4 still governs execution of the new scope through Q3.
+  - Reason: the standalone cuts lost the flow that worked in the full release and were worse for the demonstration goal.
+  - Date/source: 2026-11-30 operator correction and instruction to proceed with the plan update.
+
+### No longer binding
+
+- **D10 [SUPERSEDED by D13]** Add HyperFrames to the follow-up comparison using the same prompt and timeline. Research other credible contenders and update this todo.
   - Effect: authorizes the plan update and upstream research. Q2 gates execution. D7 still governs the recorded pilot.
   - Reason: see whether HyperFrames produces a materially better result on the same edit.
   - Date/source: 2026-11-30 operator follow-up.
+- **D11 [SUPERSEDED by D13]** Proceed with the reviewed FFmpeg study and fixed-timeline HyperFrames comparison.
+  - Effect: closes Q2 and authorizes the two bounded Codex runs in the reviewed sequence.
+  - Reason: not stated.
+  - Date/source: 2026-11-30 operator GO.
+- **D12 [SUPERSEDED by D13]** Recut the study to demonstrate quickly and seamlessly how Laniakea helps. Remove the extra information line that takes up space.
+  - Effect: refines the visual brief for the short study and its fixed-timeline comparison.
+  - Reason: the operator found the visible holds and extra information distracting.
+  - Date/source: 2026-11-30 operator review of the FFmpeg study.
 
 ### Operator gate
 
 - **Q1 [CLOSED by D8]** After the reviewer records PASS, does the operator explicitly authorize the reviewed evaluation scope? Gates setup and execution under D4.
-- **Q2 [OPEN - BLOCKING]** After the reviewer records PASS on the follow-up, does the operator explicitly authorize its scenario and execution scope? Gates follow-up production under D4.
+- **Q2 [CLOSED by D11]** After the reviewer records PASS on the follow-up, does the operator explicitly authorize its scenario and execution scope? Gates follow-up production under D4.
+- **Q3 [OPEN - BLOCKING]** After the reviewer records PASS on the full-release revision plan, does the operator explicitly authorize that scope? Gates candidate setup and rendering under D4.
 
 ### Working assumptions
 
 - **A1 [ACTIVE]** Use the reviewer’s proposed skill name and select an editor from the project’s available tools.
 - **A2 [REJECTED by evidence]** Start with four fresh production sessions, one per setup, and two blind scoring passes. Judge this as a first comparison on one fixture.
   - The upstream entrypoints overlap on story, pacing and titles. The full-skill arms also change the renderer, so they answer a workflow selection question beyond D7.
-- **A3 [ACTIVE]** Use the Shotcraft paper title-card example for one Review or comparison beat. Test the timing of the cue and its reading hold against the native action.
+- **A3 [RESOLVED by D8]** Use the Shotcraft paper title-card example for one Review or comparison beat. Test the timing of the cue and its reading hold against the native action.
 
 ## Non-goals
 
-The original pilot excluded framework comparison. The D10 follow-up compares two local
-rendering routes on one beat in the existing disposable workspace. Upstream skill installation,
-vendoring, pipeline integration, new capture, application changes, and a full-film rerender
-are outside the follow-up.
+D13 is a local edit of the existing release. A renderer trial, new capture, application
+changes, title redesign, and release promotion are outside this scope.
 
 ## Verified evidence
 
@@ -113,17 +131,15 @@ empty-canvas travel and the way evidence is emphasized.
 
 ## Decision
 
-The standalone entrypoint owns editorial planning and editing under D1 and D2. Capture takes
-the existing film brief as input and returns source clips and useful ranges. Keep renderer
-selection local to the project under A1. Carry out the
-[Laniakea pilot](#laniakea-pilot) under D3–D7.
+The standalone entrypoint owns editorial planning and editing under D1 and D2. Laniakea
+owns the release source and render route. The [full-release revision](#full-release-revision)
+under D13 uses that route and starts from the approved release edit.
 
 ### Premise / KISS gate
 
-Use the project's existing FFmpeg route and one timeline. The local production route needs the raw
-take, a brief, a craft reference and a renderer. One edit reviewed against the release answers
-the immediate quality question. Attribution to a specific skill or technique needs a separate
-controlled comparison.
+The existing FFmpeg edit owns the source window, artwork and cue timings. Reuse them in one
+isolated candidate with a local seam change. The full comparison answers whether the release
+gets better. It gives up tool ranking and isolated attribution to a skill or renderer.
 
 ### Alternatives considered
 
@@ -151,11 +167,54 @@ answer which production workflow to choose. Reserve it for that decision if it a
 - [x] Freeze the pilot inputs and use one fresh Codex production session after Q1 closes.
 - [x] Review the candidate against the release and record the outcome under D6.
 - [x] Inspect the reported motion and narrative issues against the raw take, release, pilot and sample policy under D9.
-- [ ] Obtain reviewer PASS and resolve Q2 for the focused study and comparison.
-- [ ] Supply the pinned inputs and produce the FFmpeg study using the shared brief.
-- [ ] Apply the study acceptance matrix and freeze the accepted timeline for D10.
-- [ ] Render the frozen timeline in HyperFrames and compare both exports under the same rubric.
-- [ ] Record quality, first-watch response, production costs and reusable techniques under D6.
+- [x] Obtain reviewer PASS and resolve Q2 for the focused study and comparison.
+- [x] Supply the pinned inputs and produce the FFmpeg study using the shared brief.
+- [x] Record the short studies as rejected and the fixed-timeline comparison as retired under D13.
+- [ ] Record reviewer PASS and resolve Q3 for the full-release revision.
+- [ ] Produce an isolated candidate from the existing release edit and verify its changed seam and full coverage.
+- [ ] Compare the two full edits at normal speed and record the keep-or-reject decision and cost under D6.
+
+## Full-release revision
+
+**Baseline.** Use Laniakea's ignored `tmp/demo/chapters/final/` as the source. Its
+`Laniakea-v1.0.0-final.mp4` is the 80.56-second benchmark at 1080p and 25 fps. The
+release and `final.webm` match their hashes in `verification.json`. All six graphics
+sequences referenced by `edit.py` are present. `chapters/board.md` and `session.md`
+define the full walkthrough and its existing proof.
+
+**Known-bad control.** The release starts at raw frame 6. At release frame 754 (30.16 s)
+the Fit overview briefly blanks the map. At frame 755 (30.20 s) the old purple graph
+returns under the Overview breadcrumb. Those frames map to raw 760 and 761. A coherent
+code view with Fit under the cursor is visible at release frame 752 and the overview
+is coherent at frame 768. The release and raw frame strips are in ignored
+`tmp/laniakea-video-audit/`. The blank and stale frames establish a clip defect.
+The live viewer or capture cause remains unverified.
+
+1. After Q3 closes, copy `edit.py`, its raw take and metadata, and the title inputs it
+   references to an ignored candidate workspace with the same relative layout.
+   Redirect the copied script's outputs to independent candidate paths before running
+   it. The archived script writes the release media, graph and verification receipt
+   beside itself.
+2. Try the smallest recorded-view cut around Fit. Scout from release frames 752 and
+   768 as the initial seam anchors. Verify the relationship between the cursor,
+   breadcrumb and map at both ends. Keep the native return if the cut obscures the
+   action or makes the spatial jump feel worse. Map later source marks and existing cue
+   times through the cut, preserving their relation to the visible action. Record any
+   omitted marks and the retained source ranges.
+3. Watch the full cut at 1×. Make a small timing adjustment to the existing Review cue
+   only if full playback shows that viewers miss the finding or the evaluated witness.
+   Keep the original scope, visual language and all four findings. Deliver one candidate
+   and its editable script.
+
+**Acceptance.** Step both exports through the changed seam and confirm the blank and
+stale graph are absent from the candidate if the seam change is retained. Check title
+alignment, all four findings, the return and close against the chapter board, and verify
+format, end-to-end decode, playback at 1×, baseline hashes, and a fresh rerender. Use a
+full-length 1× comparison with labels hidden where practical. Record the continuity and
+clarity judgment with timecodes and the production cost. Use first-watch responses for
+any claimed comprehension gain. If the whole candidate fails to improve the release,
+record the result and retain the release. Keep defects outside the edit and their causes
+open in the evidence record.
 
 ## Test-first and verification plan
 
@@ -226,6 +285,9 @@ closes under D4.
 
 ## Follow-up investigation
 
+This section records the investigation and proposal for the rejected short studies.
+The [full-release revision](#full-release-revision) is the active scope under D13.
+
 ### Observed failures
 
 - **Source continuity.** The inspector vanishes for two frames at 13.96–14.00 in the raw
@@ -270,10 +332,11 @@ path, line range and hash in the private input receipt. Hand the same excerpts t
 
 > Make a short proof for Unreal C++ developers. Show that Laniakea flags relay scoring's HUD
 > dependency, explain why the project requires scoring to work without presentation, then guide
-> the eye to the exact dependency declaration. Keep the native view stable during the reading
-> hold. Present the supplied rule and declaration as labeled source excerpts with their
-> filenames. Use recorded footage for all product interactions. Deliver a silent 1080p,
-> 25 fps MP4 with editable source and a source-to-output timeline.
+> the eye to the exact dependency declaration. Lead with the app's recorded Review interaction
+> and keep the full view visible at a stable scale. Use one compact callout after the witness
+> settles to show the rule and declaration as labeled source excerpts with their filenames.
+> Keep the demonstration brief. Use recorded footage for all product interactions. Deliver a
+> silent 1080p, 25 fps MP4 with editable source and a source-to-output timeline.
 
 Use one fresh Codex session with `cinematic-motion-design` and the existing FFmpeg route.
 Scout at 1× and step through relevant transitions. Let the skill choose exact ranges, cue
@@ -297,6 +360,9 @@ emphasis and readability within that excerpt. Use the existing reproducibility a
 checks before accepting the study. Reviewer PASS and Q2 are required before either render.
 
 ## Fixed-timeline renderer comparison
+
+This proposal was retired under D13 before HyperFrames execution. The research and
+comparison design remain here as history.
 
 Under D10, use the accepted FFmpeg study as the baseline. Freeze its human-readable timeline
 and use the same shared brief, skill revision, Codex model and effort, input footage, excerpts,
@@ -340,8 +406,7 @@ navigation remain unverified.
   [Clipkit benchmark and methodology](https://www.clipkit.dev/bench)
 
 The web scan found no comparable evidence that another tool would improve this Laniakea
-beat. Keep the planned comparison to FFmpeg and HyperFrames. Revisit a contender only when
-the results identify a specific unmet need.
+beat. D13 defers a comparison until the existing route has a concrete limitation.
 
 ## Documentation plan
 
@@ -359,12 +424,10 @@ leave film quality unverified. Record any technique worth trying again under D6.
 usefulness can support a later proposal to pin a reference with its provenance and license. A
 renderer choice remains local to the Laniakea study.
 
-Close the follow-up after the approved study passes its acceptance matrix, the fixed-timeline
-comparison has been judged, and the evidence and cost are recorded under D6. Record a tie or
-failed comparison as such. Keep missing cinematic or comprehension evidence open. Generalize
-only demonstrated techniques into the skill and keep project-specific findings with the
-project. The judgment covers the short study. Full-film navigation retains its own evidence
-requirements.
+Close the full-release evaluation after the approved revision has been compared with the
+release and its keep-or-reject decision, evidence and cost are recorded under D6. Keep
+unverified cinematic or comprehension claims open in the record. Generalize only
+demonstrated techniques into the skill and keep project-specific findings with the project.
 
 ## Review record
 
@@ -442,3 +505,53 @@ requirements.
   causal role of recording cadence unverified.
 - D10 adds one HyperFrames comparison after the FFmpeg study passes. The plan keeps D2 and
   D7 intact. Reviewer PASS and Q2 remain pending for the revised scope.
+
+### 2026-11-30 - Follow-up reviewer PASS
+
+- The reviewer passed the short FFmpeg study and fixed-timeline HyperFrames comparison.
+  The raw and release hashes still match the archived receipt, and the sample tag still
+  resolves to the pinned commit. Q2 awaits the operator's explicit GO under D4.
+
+### 2026-11-30 - Follow-up approval
+
+- D11 closes Q2 after reviewer PASS. Start with the short FFmpeg study.
+
+### 2026-11-30 - FFmpeg study ready for first watch
+
+- The 18.56-second study uses source 32.44–38.00 for the live Review proof, then holds
+  the settled witness behind the labeled policy and declaration. The first native cut
+  contained three one-frame graph blanks at source 31.40, 31.88 and 32.20. Frame-by-frame
+  inspection caught all three. The revised opening starts after them and preserves the
+  recorded scroll to the witness. The earlier hover, Fit and Legacy defects were
+  **NOT EXERCISED / UNVERIFIED** for full-film navigation.
+- The initial Codex session ended without an export after the Windows sandbox refused
+  workspace reads. A local read/write probe using the supported workspace sandbox passed
+  before the replacement. The replacement delivered an editable 20-second cut. Local
+  review corrected the source labels and policy framing, then trimmed the native opening.
+- FFprobe verified 464 1080p frames on the 40 ms grid. FFmpeg decoded the whole silent
+  export, two local renders matched SHA-256 and installed Chrome played it at 1× with
+  zero drops. The source and excerpt hashes match the input receipt. Artifacts remain
+  in ignored `tmp/laniakea-cinematic-study/review-final/`.
+- First-watch comprehension and perceived pacing are pending. Keep the timeline
+  provisional until the study passes. The HyperFrames comparison follows that gate.
+  [Skill improvement history](../agents/skill-improvements.md#2026-11-30--laniakea-proof-study)
+
+### 2026-11-30 - Operator pacing and layout correction
+
+- The operator rejected the 18.56-second study. The extra information band competed with
+  the product, and the long reading hold made the footage feel like still frames.
+- Under D12 the local FFmpeg recut starts on the selected Review finding and follows the
+  actual scroll to its witness. One compact callout shows the rule and then the exact
+  declaration. The app fills the frame for the nine-second study.
+- The recut uses 5.20 seconds of continuous source motion followed by a 3.80-second hold.
+  The 225-frame export played at 1× with zero drops and two renders matched byte for byte.
+  Keep `tmp/laniakea-cinematic-study/recut/review.mp4` provisional until study acceptance.
+
+### 2026-11-30 - Return to the full release
+
+- The operator rejected the 18.56-second and 9-second studies as improvements to the
+  release walkthrough. D13 retires the unrun renderer comparison. The two files and
+  their measurements remain evidence of the trial.
+- Checked both archived media hashes and inspected the release's frame-level Fit
+  interruption. The candidate plan starts from the existing full edit and its title
+  inputs. Q3 remains open for reviewer PASS and the operator's GO.
