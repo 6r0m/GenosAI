@@ -32,3 +32,13 @@ These results close the recorded layout, reuse and selection criteria for the te
 ### 2026-11-25 — Explicit shared reuse and state coverage
 
 A follow-up review found that the revised instructions treated neighboring views as visual references while leaving implementation reuse implicit. The [frontend-design skill](skills/frontend-design/SKILL.md) explicitly directs agents to reuse shared components, tokens and interaction patterns and fix shared behavior at its owner within scope. It also calls for inspecting relevant themes and applicable interface states. The 63 Chrome assertions and native selection results above describe the revision before this wording change.
+
+## Cinematic motion design
+
+### 2026-11-30 — Laniakea edit pilot
+
+One Codex 0.172.0 session with GPT-6.2 Astra at high effort used the [motion design skill](skills/cinematic-motion-design/SKILL.md) from `05577ed`, the native relay-sample take, local FFmpeg and a [Shotcraft title reference](https://github.com/Vincentwei1021/video-shotcraft/blob/e1d15d91374490c59bbbc1a05c2da7efde429828/references/shots/typography/paper-title-card.md). It produced an 87.64-second cut that retained all four findings and the return to the map. The session took 16 min 53 s with zero operator interventions after approval. Codex reported 5,011,127 input tokens, including 4,897,536 cached, and 20,102 output tokens.
+
+The unlabeled, timed-frame comparison against the 80.56-second release favored the candidate for explaining the evidence. At 00:34 a settled cue directed attention from the Review list to the idea of a recorded witness. Enlarging the evidence pane alongside a crop from the same map frame preserved orientation while making the exact dependency and call witnesses easier to read. At 01:12 the paired source crops made both hash confirmations readable and gave the 147-token result a clear headline.
+
+The release carried a steadier full-app view. The candidate retained the native empty-canvas flight, added 9.60 seconds of settled-frame holds, and ran 7.08 seconds longer overall. There was no clear overall continuity win in the frame review. Both exports played at 1× in Chromium with zero drops. An independent 74-second re-render reproduced the candidate byte for byte and decoded all 2,191 frames. The raw and release hashes still matched their records. This was one practical edit and a sampled visual review. Human first-watch comprehension and the separate effect of the Shotcraft reference remain unverified.
