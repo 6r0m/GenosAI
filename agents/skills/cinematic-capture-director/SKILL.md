@@ -52,6 +52,8 @@ scouting stills    authenticated frames, no motion yet
    |
 approved framing   start and end (and midpoint for complex moves)
    |
+motion preview     check the move and pacing at intended playback speed
+   |
 raw takes          long, with handles, 2-3 variants where it matters
    |
 authentication     the frames are of the world we asked for
@@ -119,6 +121,12 @@ and a midpoint too when the path curves or the subject changes. If the endpoints
 do not already tell the story as two photographs, the motion between them will
 not rescue it. Fix the framing first.
 
+Review a low-cost moving pass at the intended playback speed. Check when the
+subject comes into view, whether the fastest passage is readable, and whether
+the arrival earns the move. Decide which native UI helps the viewer and check
+that it describes what the shot shows. Record the approved camera, world time
+and UI before rendering masters. Keep the approved preview when iterating.
+
 ### 6. Order the shot description consistently
 
 When writing or reasoning about a shot, go in this order. It keeps the intent
@@ -136,8 +144,12 @@ subject -> context -> framing and lens -> camera motion -> atmosphere -> treatme
 - **camera motion** - what moves, how fast, and why. Slow and readable beats fast
   and impressive for anything the viewer must comprehend. A move should reveal
   something: if the end frame teaches nothing the start frame did not, the move
-  is decoration.
-- **atmosphere** - light, time of day, haze, weather.
+  is decoration. For a complex flight, time the path and the gaze separately.
+  A glance can find the subject before the camera accelerates toward it. Give
+  the eye time to settle on the reveal.
+- **atmosphere** - light, time of day, haze, weather. When the scene clock
+  advances, time it independently of the flight and keep a landmark visible so
+  the viewer can track the change.
 - **treatment** - anything deliberate about the render itself.
 
 Camera motion vocabulary worth keeping straight, because they communicate
@@ -178,9 +190,9 @@ anyone can play it. Use the right one and say which you used.
 Before committing to full takes on an unproven route or at new capture settings,
 record a short probe with representative movement and fine detail. Inspect the
 decoded footage at delivery size and speed. Check native image dimensions and
-frame timing during motion, and step through suspect jitter or redraws. If the
-probe is only suitable for preview, say so and resolve the capture limitation
-before committing to delivery takes.
+frame timing during motion, and step through suspect jitter or repeated
+frames. A constant export frame rate can conceal uneven source sampling. Resolve
+any capture limitation before committing to delivery takes.
 
 ### 9. Authenticate every take
 
