@@ -190,11 +190,12 @@ is coherent at frame 768. The release and raw frame strips are in ignored
 `tmp/laniakea-video-audit/`. The blank and stale frames establish a clip defect.
 The live viewer or capture cause remains unverified.
 
-1. After Q3 closes, copy `edit.py`, its raw take and metadata, and the title inputs it
-   references to an ignored candidate workspace with the same relative layout.
-   Redirect the copied script's outputs to independent candidate paths before running
-   it. The archived script writes the release media, graph and verification receipt
-   beside itself.
+1. After Q3 closes, watch the original release through at 1× before changing the edit.
+   Note where the viewer loses their place and what the map-to-code journey, framing
+   and rhythm already communicate. Copy `edit.py`, its raw take and metadata, and the
+   existing title inputs into an ignored candidate workspace with the same relative
+   layout. Redirect its outputs to candidate paths before running it. The archived
+   script writes the release media, graph and verification receipt beside itself.
 2. Try the smallest recorded-view cut around Fit. Scout from release frames 752 and
    768 as the initial seam anchors. Verify the relationship between the cursor,
    breadcrumb and map at both ends. Keep the native return if the cut obscures the
@@ -424,10 +425,14 @@ leave film quality unverified. Record any technique worth trying again under D6.
 usefulness can support a later proposal to pin a reference with its provenance and license. A
 renderer choice remains local to the Laniakea study.
 
-Close the full-release evaluation after the approved revision has been compared with the
-release and its keep-or-reject decision, evidence and cost are recorded under D6. Keep
-unverified cinematic or comprehension claims open in the record. Generalize only
-demonstrated techniques into the skill and keep project-specific findings with the project.
+- **Laniakea release revision.** Compare both complete films at 1× and record the
+  keep-or-reject decision, evidence and cost under D6. Keep the candidate only if the
+  full film improves. A cleaner Fit seam establishes the local continuity result.
+- **GenosAI skill evaluation.** General cinematic improvement remains **UNVERIFIED**.
+  Record any supported creative lesson from the local revision as case evidence.
+  A general quality claim needs comparative creative results under the
+  [cinematic evaluation protocol](../agents/tests/evaluation/README.md#cinematic-motion-design).
+  Close the Laniakea revision on its own outcome.
 
 ## Review record
 
@@ -555,3 +560,14 @@ demonstrated techniques into the skill and keep project-specific findings with t
 - Checked both archived media hashes and inspected the release's frame-level Fit
   interruption. The candidate plan starts from the existing full edit and its title
   inputs. Q3 remains open for reviewer PASS and the operator's GO.
+
+### 2026-11-30 - Review corrections for the full release
+
+- Reconciled the two short-study rejections and unrun renderer comparison in the
+  [skill improvement history](../agents/skill-improvements.md#2026-11-30--laniakea-proof-study).
+  Cross-checked the held-frame counts against the render scripts and delivered media.
+- Added a complete baseline watch before editing. The film's keep-or-reject outcome
+  and general skill evaluation now have explicit evidence requirements. The current
+  skill already directs the editor to preserve orientation, prioritize one action or
+  title, and review the whole export at delivery speed. The trials establish execution
+  problems and limits of the measured evidence. Q3 remains open.
