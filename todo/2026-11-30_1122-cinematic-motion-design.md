@@ -75,7 +75,8 @@ capture are outside this pilot. Use a disposable workspace for the edit and its 
 - **Refuted.** The proposed Playwright and FFmpeg route has no GenosAI production owner. `git grep -in -E 'ffmpeg|hyperframes|shotcraft|laniakea'` finds no such pipeline in the baseline. Playwright recording is documented, with editing left to the project.
 - **Inference.** Whole-film design belongs in a separate skill because planning and editing can start with footage from any supported project or with supplied clips.
 - **Fact.** The Laniakea demo handoff and chapter board identify one native take and a release export. `ffprobe` reported 82.48 seconds at 1280 × 720 for the raw take and 80.56 seconds at 1920 × 1080 for the release, both 25 fps. The handoff identifies an empty-canvas passage near 00:30 in the release.
-- **Fact.** Laniakea's release editor at `chapters/final/edit.py` uses local FFmpeg. This is an available production route for the supplied footage.
+- **Fact.** Laniakea's `guide.md` requires four findings. `chapters/board.md` and `chapters/final/verification.json` establish their coverage and the rest of the release journey. Both media files match the SHA-256 values in the verification record.
+- **Fact.** Laniakea's `chapters/final/edit.py` uses local FFmpeg and ffprobe. It binds the release's source window, title assets, cue times, and output path, so the script belongs with the baseline evidence.
 - **Fact.** BytePilot reports adapting the Shotcraft paper title-card recipe to cue the approval step in a published demo. The Cling developer reports using HyperFrames for draft product demos followed by substantial polishing. [BytePilot production notes](https://www.bytepilot.co/blog/create-video-shot-catering-hospitality-workflows) · [Cling production account](https://news.ycombinator.com/item?id=50113416)
 - **Unverified.** Whether the proposed edit improves Laniakea's continuity or emphasis, and which techniques would transfer to other films.
 
@@ -101,7 +102,7 @@ selection local to the project under A1. Carry out the
 
 ### Premise / KISS gate
 
-Use the existing project editor and one timeline. The local production route needs only the raw
+Use the project's existing FFmpeg route and one timeline. The local production route needs the raw
 take, a brief, a craft reference and a renderer. One edit reviewed against the release answers
 the immediate quality question. Attribution to a specific skill or technique needs a separate
 controlled comparison.
@@ -150,35 +151,54 @@ judging continuity, readability and evidence. The pilot compares two outputs on 
 
 Use the public relay sample footage from Laniakea's local `tmp/demo` under D5. Resolve paths
 relative to that demo directory. Copy `chapters/final/final.webm` into the worker's disposable
-workspace. Keep `chapters/final/Laniakea-v1.0.0-final.mp4`, the prior edit script and its timeline
-with the reviewer. Record the two video hashes, GenosAI skill content hash, Codex model and effort,
-FFmpeg version, and the Shotcraft reference revision in a private receipt.
+workspace. Keep the release export, its edit script `chapters/final/edit.py`, and the baseline
+titles and timings with the reviewer. Record the raw and release hashes, GenosAI skill content
+hash, Codex model and effort, FFmpeg version, and Shotcraft reference revision in a private receipt.
 
-**Worker brief.** Re-edit the supplied navigation take into a release-ready product demo. Follow a
-dependency from the overview into C++, inspect a Review finding, compare the two source ranges,
-and return to the same map. Preserve the meaning and orientation of native motion. Make decisive
-actions and results easy to read at 1×. Deliver a 1080p, 25 fps MP4 and a short timeline that maps
-claims to source ranges.
+**Worker brief.** Re-edit the supplied navigation take into a release-ready product demo. Preserve
+the coverage below, drawn from the demo guide and release chapter board. Choose presentation,
+order, and timing where the recording supports the continuity. Make decisive actions and results
+readable at 1×.
+
+| Required beat | Evidence the viewer can see |
+|---|---|
+| Establish the map and trace a recorded dependency | Overview, directional flows, and the evaluated `SampleHUD` to `SampleCore` module reference |
+| Navigate from modules into C++ | Public/private organization, the public `SampleRelayScore.h` breadcrumb and functions, and the statically resolved `CalculateScore` to `NormalizeRelayScore` call |
+| Forbidden dependency error | The Review finding and the evaluated `SampleGameplay` to `SampleHUD` dependency witness |
+| Legacy module cycle error | The Review finding and both declared dependencies between `SampleLegacySession` and `SampleLegacyStats` |
+| C++ module-access warning | The Review finding for `SampleLegacyStats` to `SampleCore` and its exact statically resolved call |
+| Duplicated code warning | `Compare matches` shows the highlighted `SampleRelayDisplay.cpp` and `SampleRelayScore.cpp` ranges, 147 matching tokens, and both recorded hash matches |
+| Return and close | `Back to map` restores the same scope, zoom, and pan. The closing overview identifies Laniakea, its open-source and local-first operation, Unreal Engine C++ on Windows, and the project URL. |
+
+Deliver a 1080p, 25 fps MP4 and a short timeline mapping each required beat to its source and
+output ranges. Include the candidate's edit script or editable composition, any inputs it needs
+beyond the supplied take, and the exact local command to reproduce the export.
 
 **Production.** Explicitly supply [cinematic motion design](../agents/skills/cinematic-motion-design/SKILL.md)
 and the [Shotcraft paper title-card example](https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/paper-title-card.md)
 to one fresh Codex session. Apply A3 to the existing project visual language and keep product
-evidence visible. Use local FFmpeg. Record where Codex used the example and the time and operator
-interventions required. If the title cue would hurt continuity, record that judgment. Document any
-tool or input blocker that cannot be resolved within the approved scope.
+evidence visible. Follow the project's local FFmpeg and ffprobe route. Probe the take, preserve
+its frame rate, size the export, and check that it decodes. Reuse a project helper when it works
+independently of the baseline's creative inputs. Keep candidate outputs in the disposable
+workspace. Record where Codex used the example and the time and operator interventions required.
+If the title cue would hurt continuity, record that judgment. Report any native camera limitation
+the edit cannot resolve while preserving the meaning of the movement. Document any tool or input
+blocker that cannot be resolved within the approved scope.
 
 **Output review.** Watch the two exports at the same size and 1× speed with their labels hidden.
 Record what the viewer understood, where they lost orientation, and whether they had enough time
-to read the key evidence. Prefer the new cut only if it improves continuity or emphasis and
-preserves the other and the required evidence. Verify the export format and review the joins
-against the raw take. Record the outcome even if the release is stronger. Any improvement belongs
-to this cut as a whole.
+to read the key evidence. Check each required beat against the timeline and raw take. Prefer the
+new cut only if every beat remains legible and it improves continuity or emphasis while preserving
+the other. Re-run the supplied render command in a fresh output directory with the declared inputs.
+Verify the reproduced export decodes and matches the delivered format, frame count, and evidence
+timing. Review joins against the raw take. Record the outcome even if the release is stronger.
+Any improvement belongs to this cut as a whole.
 
 **Plan review.** Apply the [review contract](../agents/skills/.shared/review-contract.md) and
-[engineering principles](../agents/skills/.shared/engineering-change-principles.md). Check that
-the pilot uses the intended take, has a clear comparison against the release, and respects the
-scope and authority register. Record the verdict against this revision. Begin setup and execution
-after the reviewer records PASS and Q1 closes under D4.
+[engineering principles](../agents/skills/.shared/engineering-change-principles.md). Check the
+release coverage, baseline isolation, reproducible delivery, and authority register. Record the
+verdict against this revision. Begin setup and execution after the reviewer records PASS and Q1
+closes under D4.
 
 ## Documentation plan
 
@@ -220,3 +240,14 @@ compositor limitation can support a project-level HyperFrames trial in a separat
 
 - D7 recorded. The first pilot uses one worker and the existing renderer, with one upstream craft example.
 - The review scope is the pilot in this revision. Reviewer PASS and Q1 remain pending.
+
+### 2026-11-30 - Pilot contract review corrections
+
+- Reviewer PATCH upheld the skill architecture and requested two pilot fixes. The worker brief
+  now preserves the release evidence, including all four findings. The delivery contract adds a
+  reproducible local edit with an independent re-render check.
+- The release script's input, timing, and output bindings confirm that its reusable parts are
+  production techniques. The baseline script stays with the reviewer. The Shotcraft reference
+  remains optional guidance for the treatment of a beat.
+- Raw and release media hashes matched their verification record. Reviewer PASS on this
+  revision and Q1 remain pending.
