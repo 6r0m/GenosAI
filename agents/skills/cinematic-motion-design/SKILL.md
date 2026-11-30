@@ -30,6 +30,8 @@ approved scope.
    selects so the user can hear how the track fits the action. Ask for approval
    before assembling the complete rough cut. Confirm the direction here for
    narration, natural sound, or intentional silence as well.
+   If a new take must hit a musical cue during recording, set that cue before
+   recording the take and include it in the capture brief.
 4. **Rough composition.** Show the entire rough cut at delivery speed with the
    approved sound treatment. Ask for approval of rhythm, continuity, emphasis,
    and evidence readability before locking picture and finishing graphics and
