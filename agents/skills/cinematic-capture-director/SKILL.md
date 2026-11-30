@@ -190,9 +190,10 @@ anyone can play it. Use the right one and say which you used.
 Before committing to full takes on an unproven route or at new capture settings,
 record a short probe with representative movement and fine detail. Inspect the
 decoded footage at delivery size and speed. Check native image dimensions and
-frame timing during motion, and step through suspect jitter or repeated
-frames. A constant export frame rate can conceal uneven source sampling. Resolve
-any capture limitation before committing to delivery takes.
+frame timing during motion, and step through suspect jitter, redraws, or
+repeated frames. A constant export frame rate can conceal uneven source
+sampling. Flag preview-only footage and resolve delivery-blocking capture
+limitations before committing to delivery takes.
 
 ### 9. Authenticate every take
 
