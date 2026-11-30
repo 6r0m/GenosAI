@@ -175,6 +175,13 @@ Never fake gameplay with an editor camera when the point of the shot is that a
 player can do it. An editor flythrough proves the world exists; it does not prove
 anyone can play it. Use the right one and say which you used.
 
+Before committing to full takes on an unproven route or at new capture settings,
+record a short probe with representative movement and fine detail. Inspect the
+decoded footage at delivery size and speed. Check native image dimensions and
+frame timing during motion, and step through suspect jitter or redraws. If the
+probe is only suitable for preview, say so and resolve the capture limitation
+before committing to delivery takes.
+
 ### 9. Authenticate every take
 
 Confirm that the loaded scene and visible action match the request. Capture the

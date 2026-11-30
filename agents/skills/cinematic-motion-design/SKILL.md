@@ -11,6 +11,32 @@ description: >-
 For a planning brief, deliver the timed beats and any capture brief. For a film
 or edit, use that timeline to guide the cut and review.
 
+## Approval checkpoints
+
+When the user wants to direct the film or approve stages, show the current
+artifact, ask for a decision, and wait for explicit approval before moving on.
+Revise the current artifact when requested and carry forward approvals that
+still cover it. For delegated edits, apply the same quality checks within the
+approved scope.
+
+1. **Rough timeline.** Show the story beats, approximate durations, and visible
+   result for each beat. Ask the user to approve the outline before committing
+   to takes or exact timings.
+2. **Raw selects.** Show the proposed clips with source timecodes. Verify the
+   approach, action, and settled result, plus usable footage before and after
+   for trimming. Ask for approval of the footage. Cut points stay provisional.
+3. **Sound direction.** For a music-led film, ask for the preferred track or
+   present cleared options. Show a short sound-on preview of representative
+   selects so the user can hear how the track fits the action. Ask for approval
+   before assembling the complete rough cut. Confirm the direction here for
+   narration, natural sound, or intentional silence as well.
+4. **Rough composition.** Show the entire rough cut at delivery speed with the
+   approved sound treatment. Ask for approval of rhythm, continuity, emphasis,
+   and evidence readability before locking picture and finishing graphics and
+   the mix.
+5. **Final export.** Present the checked export for acceptance. Report any
+   unresolved playback, sync, or delivery issue.
+
 ## Creative direction
 
 Start with the audience, viewing context, and purpose. Decide what viewers should
@@ -32,6 +58,10 @@ motion accelerates and settles. Time secondary movement to support the focal
 action. If the brief includes a reference, identify a concrete choice to apply,
 such as rhythm or type hierarchy.
 
+When a new title treatment will recur or a transition is costly to revise,
+try one short sample over representative footage. Judge how it enters, holds,
+and exits at delivery speed before applying the treatment more widely.
+
 ## Match sound to footage
 
 Decide early whether music, narration, natural sound, or intentional silence
@@ -41,10 +71,11 @@ Compare the approach, payoff, and reading time with the track's tone and dynamic
 Listen for phrase boundaries, builds, accents, quiet passages, and resolution.
 Use waveform markers when helpful and confirm chosen cues by listening.
 
-Test the important visual and musical handoffs in a rough cut or animatic when
-timing is uncertain. Let an approach begin ahead of a selected accent, land the
-meaningful result where it fits, and give the viewer time to understand it. Use
-phrases to pace the larger sequence. If a cue crowds spoken words, evidence, or
+Put the selected track on the timeline before assembling the complete music-led
+rough cut. Use a short animatic when a handoff needs an early timing check.
+Let an approach begin ahead of a selected accent, land the meaningful result
+where it fits, and give the viewer time to understand it. Use phrases to pace
+the sequence. If a cue crowds spoken words, evidence, or
 native motion, move the cue, edit the music at a phrase boundary, or choose
 another track. Record the exact audio source and usage rights for delivered assets.
 
@@ -62,13 +93,15 @@ When new footage is in scope, brief the project's capture route with the beat,
 the behavior that must remain visible, and any required continuity, overlay space,
 holds or trim handles. Request a continuous take when the path or elapsed time
 carries evidence. Use the returned source clips and useful ranges to revise the
-timeline.
+timeline. Confirm the agreed action and visible result before placing a
+replacement take. Recheck its surrounding joins and cues in the assembled cut.
 
 ## Build the cut
 
 - Assemble the complete journey before finishing individual shots. Preserve native
   movement that shows how a result came about. Let decisive actions finish and
   results register. Trim idle travel where the meaning of the action survives.
+  Retime a passage only where its elapsed time carries no evidence.
 - Preserve orientation across joins when the viewer is tracking a place or object.
   Match direction, scale, a landmark, or the eye's destination. Use an establishing
   view or a clear chapter break when a cut changes context.
@@ -95,6 +128,9 @@ story, rhythm, perceived continuity, and where the eye goes. Compare a revision
 with the complete accepted cut and retain the baseline until the new cut shows
 a perceptible improvement. Use a fresh viewer when available to check comprehension
 and intended experience.
+
+When finishing an approved cut, compare the export with its existing timeline.
+Check each approved beat and sub-beat, its title and sound cues, and the ending.
 
 Check claims against their source ranges. Step through suspect joins and motion
 inside shots to find flicker, repeated frames, or mismatched states. Compare source

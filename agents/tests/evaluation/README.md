@@ -163,6 +163,12 @@ Use ordinary film requests for selection and include standalone shot direction a
 controls. Inspect which skill bodies were read and how their guidance reached the brief and cut.
 For the live navigation case, check the capture brief against the resulting takes and timeline.
 
+When evaluating capture preflight or finishing, seed the live navigation case with an upscale
+that has the requested dimensions but soft source detail, and a review export that omits one
+approved beat. Supply the captured source, delivery target, and accepted edit timeline. Check
+whether the agent identifies the source limitation before committing to full takes and locates the
+specific omission in the rendered sequence.
+
 Review delivered exports blind to the arm label at the same size and playback speed. Rate viewer
 comprehension, spatial or task continuity, composition, pacing and title readability. Verify each
 claim against its source and reject fabricated behavior, unreadable essential evidence or exposure

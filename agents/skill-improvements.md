@@ -64,3 +64,15 @@ These are instruction changes informed by the recorded trials. Their effects on 
 The [motion design skill](skills/cinematic-motion-design/SKILL.md#match-sound-to-footage) now covers auditioning tracks against representative raw footage, testing selected cues in a rough edit, and mapping picture and sound through one timeline into the final mix. Early music selection applies when music leads the film. The guidance draws on [Larry Jordan's motion-graphics workflow](https://larryjordan.com/articles/create-the-audio-first-for-a-motion-graphic-video/), [Adobe's footage and music walkthrough](https://www.adobe.com/learn/premiere-pro/web/add-music-to-travel-videos), and [Frame.io's final-mix guidance](https://workflow.frame.io/guide#final-mix).
 
 This is practice-informed guidance. The Laniakea trials were silent, so effects on agent behavior, synchronization, and cinematic quality remain unverified.
+
+### 2026-11-30 — Guided production checkpoints
+
+The [motion design skill](skills/cinematic-motion-design/SKILL.md#approval-checkpoints) now prompts for approval of the rough timeline, raw selects with trim handles, sound direction, complete rough composition, and checked export when the user directs the film. For music-led work the selected track shapes the rough assembly before picture timing is locked. The checkpoints describe the intended workflow. Observed approval behavior and creative outcomes remain unverified.
+
+### 2026-11-30 — Laniakea sound-on production and finishing
+
+In the guided follow-up, the operator approved a title sample before it was applied across the cut and reviewed the closing transition in context. A rough assembly required a correction to restore all requested shots. A later replacement take made the flow from module to namespace, source groups, and functions explicit. The approved 89.08-second cut retained five chapters, four individual findings, and the closing return. The 1080p60 master used the approved stereo stream.
+
+The early opening take was 1280 × 720 at approximately 0.73 Mbps. Its 1080p preview showed soft text and blocky gradients. A later tab capture probe established native image size and motion cadence before the final takes. Frame inspection found an isolated map redraw in one of the new takes. The delivered master decoded all 5,345 frames and completed 1× Chrome playback with zero reported drops.
+
+The [capture probe](skills/cinematic-capture-director/SKILL.md#8-pick-the-adapter-by-what-the-shot-must-prove), [treatment sample](skills/cinematic-motion-design/SKILL.md#creative-direction), and [approved edit check](skills/cinematic-motion-design/SKILL.md#review-the-export) reflect those observations. This was one guided production. The effect of the revised instructions on a fresh agent remains unverified.
