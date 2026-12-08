@@ -1,9 +1,9 @@
 # Cinematic motion design skill
 
-**Status:** REVIEW REQUIRED
+**Status:** CLOSED — the skill shipped and the delivered Laniakea walkthrough superseded the planned Fit transition experiment.
 
-- **Scope:** One local continuity and emphasis revision of the full Laniakea release, with prior skill trials retained as history
-- **Stable documentation owner:** [Agent skills](../agents/README.md#skills)
+- **Scope:** Standalone motion design skill, Laniakea trials, and the retired Fit transition experiment
+- **Stable documentation owner:** [Agent skills](../../agents/README.md#skills)
 
 ## Contents
 
@@ -19,10 +19,10 @@
 
 ## Goal
 
-Improve the existing full Laniakea walkthrough so the viewer can follow the navigation and
-understand what the tool finds and where to verify it. Preserve the release's story, real
-product interactions, four Review findings and return to the map. Judge the revision
-against the full release and retain it only when the whole film improves.
+Give agents a standalone workflow for planning, editing, and reviewing films. The Laniakea
+trials used the walkthrough to test navigation continuity and emphasis while preserving real
+product interactions, four Review findings, and the return to the map. D14 retires the
+remaining experiment on the original release.
 
 ## Authority register
 
@@ -64,11 +64,16 @@ against the full release and retain it only when the whole film improves.
   - Effect: authorizes updating this plan. D8 covered the completed pilot. Q2 gates follow-up production.
   - Reason: the operator observed jitter, weak emphasis and possible confusion with Unreal build errors.
   - Date/source: 2026-11-30 operator follow-up.
-- **D13** Return to the existing final Laniakea walkthrough as the benchmark. Record the short studies as rejected and prepare one full-release revision for review, starting with the demonstrated Fit interruption. Defer HyperFrames until the existing route has a concrete limitation.
+- **D13 [SUPERSEDED IN PART by D14 — Fit transition revision]** Return to the existing final Laniakea walkthrough as the benchmark. Record the short studies as rejected and prepare one full-release revision for review, starting with the demonstrated Fit interruption. Defer HyperFrames until the existing route has a concrete limitation.
   - Supersedes: D10, D11 and D12 for the remaining follow-up work.
   - Effect: authorizes this todo revision. D4 still governs execution of the new scope through Q3.
   - Reason: the standalone cuts lost the flow that worked in the full release and were worse for the demonstration goal.
   - Date/source: 2026-11-30 operator correction and instruction to proceed with the plan update.
+- **D14** Close this todo as superseded.
+  - Supersedes: D13's planned Fit transition revision of the original release.
+  - Effect: retires the old-cut experiment and closes Q3. The short-study outcomes and HyperFrames deferral from D13 still stand.
+  - Reason: the delivered walkthrough superseded the planned experiment.
+  - Date/source: 2026-12-08 operator confirmation.
 
 ### No longer binding
 
@@ -89,7 +94,7 @@ against the full release and retain it only when the whole film improves.
 
 - **Q1 [CLOSED by D8]** After the reviewer records PASS, does the operator explicitly authorize the reviewed evaluation scope? Gates setup and execution under D4.
 - **Q2 [CLOSED by D11]** After the reviewer records PASS on the follow-up, does the operator explicitly authorize its scenario and execution scope? Gates follow-up production under D4.
-- **Q3 [OPEN - BLOCKING]** After the reviewer records PASS on the full-release revision plan, does the operator explicitly authorize that scope? Gates candidate setup and rendering under D4.
+- **Q3 [CLOSED by D14 — experiment retired]** After the reviewer records PASS on the full-release revision plan, does the operator explicitly authorize that scope? Gates candidate setup and rendering under D4.
 
 ### Working assumptions
 
@@ -100,14 +105,15 @@ against the full release and retain it only when the whole film improves.
 
 ## Non-goals
 
-D13 is a local edit of the existing release. A renderer trial, new capture, application
-changes, title redesign, and release promotion are outside this scope.
+The retired D13 experiment was scoped to a local edit of the existing release. A renderer
+trial, new capture, application changes, title redesign, and release promotion were outside
+that experiment.
 
 ## Verified evidence
 
-- **Fact.** The [capture workflow](../agents/skills/cinematic-capture-director/SKILL.md) already has an editorial spine for scouting and ends at authenticated raw takes. The [browser skill](../agents/skills/drive-browser/SKILL.md) owns browser operation and documents video recording. The [frontend design skill](../agents/skills/frontend-design/SKILL.md) addresses product interfaces.
-- **Fact.** The [lifecycle wiring](../agents/lifecycle/README.md) and [Pi package](../agents/package.json) discover canonical skill entries. The [source manifest](../tools/source-manifest.json) requires a separate admission for a new skill file.
-- **Fact.** The [frontend design rollout](done/2026-11-25_1921-product-design-workflow.md#review-record) recorded native skill selection and comparative visual quality as distinct results.
+- **Fact.** The [capture workflow](../../agents/skills/cinematic-capture-director/SKILL.md) already has an editorial spine for scouting and ends at authenticated raw takes. The [browser skill](../../agents/skills/drive-browser/SKILL.md) owns browser operation and documents video recording. The [frontend design skill](../../agents/skills/frontend-design/SKILL.md) addresses product interfaces.
+- **Fact.** The [lifecycle wiring](../../agents/lifecycle/README.md) and [Pi package](../../agents/package.json) discover canonical skill entries. The [source manifest](../../tools/source-manifest.json) requires a separate admission for a new skill file.
+- **Fact.** The [frontend design rollout](2026-11-25_1921-product-design-workflow.md#review-record) recorded native skill selection and comparative visual quality as distinct results.
 - **Refuted.** The proposed Playwright and FFmpeg route has no GenosAI production owner. `git grep -in -E 'ffmpeg|hyperframes|shotcraft|laniakea'` finds no such pipeline in the baseline. Playwright recording is documented, with editing left to the project.
 - **Inference.** Whole-film design belongs in a separate skill because planning and editing can start with footage from any supported project or with supplied clips.
 - **Fact.** The Laniakea demo handoff and chapter board identify one native take and a release export. `ffprobe` reported 82.48 seconds at 1280 × 720 for the raw take and 80.56 seconds at 1920 × 1080 for the release, both 25 fps. The handoff identifies an empty-canvas passage near 00:30 in the release.
@@ -118,28 +124,28 @@ changes, title redesign, and release promotion are outside this scope.
 
 ## Current architecture and source of truth
 
-[Agent skills](../agents/README.md#skills) routes to independent methods. The project owns the
-runtime and its approved capture and render paths. The [evaluation guide](../agents/tests/evaluation/README.md)
+[Agent skills](../../agents/README.md#skills) routes to independent methods. The project owns the
+runtime and its approved capture and render paths. The [evaluation guide](../../agents/tests/evaluation/README.md)
 owns evidence for native selection and comparative quality.
 
 ## Problem and root cause
 
-The [motion design entrypoint](../agents/skills/cinematic-motion-design/SKILL.md) gives agents a
+The [motion design entrypoint](../../agents/skills/cinematic-motion-design/SKILL.md) gives agents a
 method for coordinating evidence, continuity, titles, holds and sound on a timeline. Discovery
-and packaging are verified. The open question is what improves the actual film, especially the
-empty-canvas travel and the way evidence is emphasized.
+and packaging are verified. The recorded trials evaluated continuity through empty-canvas
+travel and emphasis on the evidence. The later guided production delivered a walkthrough
+using replacement footage.
 
 ## Decision
 
 The standalone entrypoint owns editorial planning and editing under D1 and D2. Laniakea
-owns the release source and render route. The [full-release revision](#full-release-revision)
-under D13 uses that route and starts from the approved release edit.
+owns the release source and render route. D14 retires the [full-release revision](#full-release-revision).
 
 ### Premise / KISS gate
 
-The existing FFmpeg edit owns the source window, artwork and cue timings. Reuse them in one
-isolated candidate with a local seam change. The full comparison answers whether the release
-gets better. It gives up tool ranking and isolated attribution to a skill or renderer.
+The planned experiment reused the existing FFmpeg edit's source window, artwork and cue
+timings in one isolated candidate. Its full-film comparison would have tested the local
+transition change.
 
 ### Alternatives considered
 
@@ -170,11 +176,16 @@ answer which production workflow to choose. Reserve it for that decision if it a
 - [x] Obtain reviewer PASS and resolve Q2 for the focused study and comparison.
 - [x] Supply the pinned inputs and produce the FFmpeg study using the shared brief.
 - [x] Record the short studies as rejected and the fixed-timeline comparison as retired under D13.
+
+Retired under D14. The following steps remain unchecked as experiment history.
+
 - [ ] Record reviewer PASS and resolve Q3 for the full-release revision.
 - [ ] Produce an isolated candidate from the existing release edit and verify its changed seam and full coverage.
 - [ ] Compare the two full edits at normal speed and record the keep-or-reject decision and cost under D6.
 
 ## Full-release revision
+
+This is the retired D13 procedure, retained as experiment history.
 
 **Baseline.** Use Laniakea's ignored `tmp/demo/chapters/final/` as the source. Its
 `Laniakea-v1.0.0-final.mp4` is the 80.56-second benchmark at 1080p and 25 fps. The
@@ -228,7 +239,7 @@ open in the evidence record.
 
 Repeat the catalog assertion, run the skill validator, `make check`, `make test`, and
 `make public-check`. Check the exported source via synthetic provider discovery. Use the
-[cinematic evaluation guide](../agents/tests/evaluation/README.md#cinematic-motion-design) for
+[cinematic evaluation guide](../../agents/tests/evaluation/README.md#cinematic-motion-design) for
 judging continuity, readability and evidence. The pilot compares two outputs on one fixture.
 
 ## Laniakea pilot
@@ -258,7 +269,7 @@ Deliver a 1080p, 25 fps MP4 and a short timeline mapping each required beat to i
 output ranges. Include the candidate's edit script or editable composition, any inputs it needs
 beyond the supplied take, and the exact local command to reproduce the export.
 
-**Production.** Explicitly supply [cinematic motion design](../agents/skills/cinematic-motion-design/SKILL.md)
+**Production.** Explicitly supply [cinematic motion design](../../agents/skills/cinematic-motion-design/SKILL.md)
 and the [Shotcraft paper title-card example](https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/paper-title-card.md)
 to one fresh Codex session. Apply A3 to the existing project visual language and keep product
 evidence visible. Follow the project's local FFmpeg and ffprobe route. Probe the take, preserve
@@ -278,8 +289,8 @@ Verify the reproduced export decodes and matches the delivered format, frame cou
 timing. Review joins against the raw take. Record the outcome even if the release is stronger.
 Any improvement belongs to this cut as a whole.
 
-**Plan review.** Apply the [review contract](../agents/skills/.shared/review-contract.md) and
-[engineering principles](../agents/skills/.shared/engineering-change-principles.md). Check the
+**Plan review.** Apply the [review contract](../../agents/skills/.shared/review-contract.md) and
+[engineering principles](../../agents/skills/.shared/engineering-change-principles.md). Check the
 release coverage, baseline isolation, reproducible delivery, and authority register. Record the
 verdict against this revision. Begin setup and execution after the reviewer records PASS and Q1
 closes under D4.
@@ -287,7 +298,7 @@ closes under D4.
 ## Follow-up investigation
 
 This section records the investigation and proposal for the rejected short studies.
-The [full-release revision](#full-release-revision) is the active scope under D13.
+The [full-release revision](#full-release-revision) records the later D13 plan, retired under D14.
 
 ### Observed failures
 
@@ -411,9 +422,9 @@ beat. D13 defers a comparison until the existing route has a concrete limitation
 
 ## Documentation plan
 
-The skill owns its method. The [agents README](../agents/README.md#skills) owns composition and
+The skill owns its method. The [agents README](../../agents/README.md#skills) owns composition and
 navigation. The evaluation guide owns the protocol. The source manifest owns artifact admission.
-Under D6, [skill improvement history](../agents/skill-improvements.md) records the tested revisions,
+Under D6, [skill improvement history](../../agents/skill-improvements.md) records the tested revisions,
 results, costs and limits. Keep source copies, exports, scorecards and detailed receipts private.
 
 ## Completion criteria
@@ -425,14 +436,13 @@ leave film quality unverified. Record any technique worth trying again under D6.
 usefulness can support a later proposal to pin a reference with its provenance and license. A
 renderer choice remains local to the Laniakea study.
 
-- **Laniakea release revision.** Compare both complete films at 1× and record the
-  keep-or-reject decision, evidence and cost under D6. Keep the candidate only if the
-  full film improves. A cleaner Fit seam establishes the local continuity result.
+- **Retired Laniakea release experiment.** The original criteria called for comparing both
+  complete films at 1× and recording the keep-or-reject decision, evidence and cost under D6.
+  Acceptance would have required an improved full film and a cleaner Fit transition.
 - **GenosAI skill evaluation.** General cinematic improvement remains **UNVERIFIED**.
-  Record any supported creative lesson from the local revision as case evidence.
-  A general quality claim needs comparative creative results under the
-  [cinematic evaluation protocol](../agents/tests/evaluation/README.md#cinematic-motion-design).
-  Close the Laniakea revision on its own outcome.
+  The guided production supplies case evidence. A general quality claim needs comparative
+  creative results under the
+  [cinematic evaluation protocol](../../agents/tests/evaluation/README.md#cinematic-motion-design).
 
 ## Review record
 
@@ -486,7 +496,7 @@ renderer choice remains local to the Laniakea study.
   2,191 frames. The existing Chromium playback check ran both cuts at 1920 × 1080 and 1× with
   zero dropped frames. Visual judgment used sampled frames and joins. Human first-watch response
   remains unverified.
-- The [skill improvement history](../agents/skill-improvements.md#2026-11-30--laniakea-edit-pilot)
+- The [skill improvement history](../../agents/skill-improvements.md#2026-11-30--laniakea-edit-pilot)
   records the measured production costs, creative results, and limits. Media and the detailed
   pilot receipt stay in the ignored evaluation workspace.
 
@@ -539,7 +549,7 @@ renderer choice remains local to the Laniakea study.
   in ignored `tmp/laniakea-cinematic-study/review-final/`.
 - First-watch comprehension and perceived pacing are pending. Keep the timeline
   provisional until the study passes. The HyperFrames comparison follows that gate.
-  [Skill improvement history](../agents/skill-improvements.md#2026-11-30--laniakea-proof-study)
+  [Skill improvement history](../../agents/skill-improvements.md#2026-11-30--laniakea-proof-study)
 
 ### 2026-11-30 - Operator pacing and layout correction
 
@@ -564,10 +574,18 @@ renderer choice remains local to the Laniakea study.
 ### 2026-11-30 - Review corrections for the full release
 
 - Reconciled the two short-study rejections and unrun renderer comparison in the
-  [skill improvement history](../agents/skill-improvements.md#2026-11-30--laniakea-proof-study).
+  [skill improvement history](../../agents/skill-improvements.md#2026-11-30--laniakea-proof-study).
   Cross-checked the held-frame counts against the render scripts and delivered media.
 - Added a complete baseline watch before editing. The film's keep-or-reject outcome
   and general skill evaluation now have explicit evidence requirements. The current
   skill already directs the editor to preserve orientation, prioritize one action or
   title, and review the whole export at delivery speed. The trials establish execution
   problems and limits of the measured evidence. Q3 remains open.
+
+### 2026-12-08 - Closure
+
+- D14 closes Q3. The experiment steps remain unchecked.
+- The [guided production record](../../agents/skill-improvements.md#2026-11-30--laniakea-sound-on-production-and-finishing)
+  documents the approved 89.08-second walkthrough with replacement footage. The delivered
+  master matched its verification receipt and contained 5,345 frames at 1080p60 and stereo audio.
+- The exact Fit seam comparison against the 80.56-second release remains unverified.

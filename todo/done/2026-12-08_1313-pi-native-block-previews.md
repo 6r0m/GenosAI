@@ -1,10 +1,10 @@
 # Native Pi previews for Bash output and thinking
 
-**Status:** Implemented and verified. Compact Tools 0.3.5 is available through managed opt-in on WSL and native Windows.
+**Status:** CLOSED. Compact Tools 0.3.5 is installed and enabled globally in managed Pi on WSL and native Windows.
 
 **Scope:** Native Windows acceptance and optional managed selection of Compact Tools 0.3.5. Thinking previews are separate.
 
-**Stable documentation owners:** Compact Tools owns its renderer and supported tool coverage. Pi owns the render API and HTML export. [Managed Pi plugins](../agents/providers/pi/plugins/README.md) owns any later GenosAI acquisition and selection.
+**Stable documentation owners:** Compact Tools owns its renderer and supported tool coverage. Pi owns the render API and HTML export. [Managed Pi plugins](../../agents/providers/pi/plugins/README.md) owns GenosAI acquisition and selection.
 
 ## Contents
 
@@ -84,6 +84,8 @@ Use the upstream Compact Tools two-line display and native expansion in managed 
 
 ### Operator gates
 
+The outstanding gates below apply to separate thinking, upstream contribution, or fallback work. Managed Compact Tools adoption under D13 is complete.
+
 - **Q1 [CLOSED by D6]** Should commands entered with `!` and `!!` also gain clickable previews? Default while open: A1. Supporting those commands would add a separate component and interaction decision.
 - **Q2 [OPEN - BLOCKING]** After prototype acceptance, approve the standalone source home, package identity, license and provenance, and release target in the packaging and publication review. This gates establishing a release and sending anything to a public service. Publication requires an explicit instruction naming the target and operation.
 - **Q3 [CLOSED by D13]** After a public release exists, approve the exact pinned artifact and its managed integration. This gates changes to GenosAI's acquisition and launch path.
@@ -136,8 +138,8 @@ A follow-up probe ran the actual Pi 1.8.0 session exporter and renderer resolver
 ## Current architecture and source of truth
 
 - **Pi owns visibility, layout and output.** `ToolExecutionComponent` wraps its renderer in a native `MouseRegion`. Agent Bash places one width-aware `VisualLinePreview` in the collapsed result and emits warnings and timing as separate children. `AssistantMessageComponent.updateContent` builds one region per thinking run and owns its visibility overrides. `InteractiveMode` owns the global shortcuts. [Agent Bash renderer](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/core/tools/renderers/bash.ts) · [Tool row](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/modes/interactive/components/tool-execution.ts) · [Thinking row](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/modes/interactive/components/assistant-message.ts) · [Visual truncation](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/modes/interactive/components/visual-truncate.ts)
-- **GenosAI owns optional extension selection.** [The plugin registry](../agents/providers/pi/runtime/plugins.js) validates and merges global and profile options. [The projector](../agents/providers/pi/runtime/configure.js) and [launcher](../agents/providers/pi/runtime/launch.sh) pass reviewed local entrypoints to the pinned CLI. The launcher already accepts an explicit local extension path for a disposable trial. The current plugin launch envelope computes route metadata because its present plugin uses it. [Plugin contract](../agents/providers/pi/plugins/README.md)
-- **Permissions and preferences have separate owners.** The required [permission adapter](../agents/providers/pi/permissions/adapter.js) owns tool decisions. [Pi runtime preferences](../agents/providers/pi/runtime/README.md) document how the managed thinking default is seeded and how Pi saves its per-profile preference.
+- **GenosAI owns optional extension selection.** [The plugin registry](../../agents/providers/pi/runtime/plugins.js) validates and merges global and profile options. [The projector](../../agents/providers/pi/runtime/configure.js) and [launcher](../../agents/providers/pi/runtime/launch.sh) pass reviewed local entrypoints to the pinned CLI. The launcher accepts an explicit local extension path for a disposable trial. Route metadata serves the image-budget plugin. [Plugin contract](../../agents/providers/pi/plugins/README.md)
+- **Permissions and preferences have separate owners.** The required [permission adapter](../../agents/providers/pi/permissions/adapter.js) owns tool decisions. [Pi runtime preferences](../../agents/providers/pi/runtime/README.md) document how the managed thinking default is seeded and how Pi saves its per-profile preference.
 
 ## Problem and root cause
 
@@ -171,7 +173,7 @@ For managed adoption, validate profile selection and option rejection, exact arc
 
 ## Documentation plan
 
-[Managed Pi plugins](../agents/providers/pi/plugins/README.md) owns the pin, opt-in and rollback instructions, and the two known limitations. Compact Tools owns rendering. Pi owns thinking visibility.
+[Managed Pi plugins](../../agents/providers/pi/plugins/README.md) owns the pin, opt-in and rollback instructions, and the two known limitations. Compact Tools owns rendering. Pi owns thinking visibility.
 
 ## Rollout and rollback
 
@@ -234,3 +236,9 @@ The same 0.3.5 release passes native WSL and Windows terminal checks. Managed op
 ### 2026-12-08 - Upstream reports filed
 
 - Verified the posted reports and their status in [upstream tracking](#upstream-tracking). D13 keeps adoption independent of their resolution.
+
+### 2026-12-08 - Live enablement and closure
+
+- Refreshed both managed runtimes with `make install PROVIDER=pi PLATFORM=both RUNTIME=1` and selected Compact Tools once in the global Pi configuration.
+- Verified that both live Pi 1.8.0 runtimes resolve and load Compact Tools 0.3.5. Local configuration checks passed.
+- Closed the managed adoption todo. The upstream reports remain tracked separately from adoption, and thinking previews retain their own scope.
