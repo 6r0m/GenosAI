@@ -61,13 +61,13 @@ These are instruction changes informed by the recorded trials. Their effects on 
 
 ### 2026-11-30 — Audiovisual timing and mix guidance
 
-The [motion design skill](skills/cinematic-motion-design/SKILL.md#match-sound-to-footage) now covers auditioning tracks against representative raw footage, testing selected cues in a rough edit, and mapping picture and sound through one timeline into the final mix. Early music selection applies when music leads the film. The guidance draws on [Larry Jordan's motion-graphics workflow](https://larryjordan.com/articles/create-the-audio-first-for-a-motion-graphic-video/), [Adobe's footage and music walkthrough](https://www.adobe.com/learn/premiere-pro/web/add-music-to-travel-videos), and [Frame.io's final-mix guidance](https://workflow.frame.io/guide#final-mix).
+The [Match sound to footage](skills/cinematic-motion-design/SKILL.md#match-sound-to-footage) section now covers auditioning tracks against representative raw footage, testing selected cues in a rough edit, and mapping picture and sound through one timeline into the final mix. Early music selection applies when music leads the film. The guidance draws on [Larry Jordan's motion-graphics workflow](https://larryjordan.com/articles/create-the-audio-first-for-a-motion-graphic-video/), [Adobe's footage and music walkthrough](https://www.adobe.com/learn/premiere-pro/web/add-music-to-travel-videos), and [Frame.io's final-mix guidance](https://workflow.frame.io/guide#final-mix).
 
 This is practice-informed guidance. The Laniakea trials were silent, so effects on agent behavior, synchronization, and cinematic quality remain unverified.
 
 ### 2026-11-30 — Guided production checkpoints
 
-The [motion design skill](skills/cinematic-motion-design/SKILL.md#approval-checkpoints) now prompts for approval of the rough timeline, raw selects with trim handles, sound direction, complete rough composition, and checked export when the user directs the film. For music-led work the selected track shapes the rough assembly before picture timing is locked. The checkpoints describe the intended workflow. Observed approval behavior and creative outcomes remain unverified.
+The [Approval checkpoints](skills/cinematic-motion-design/SKILL.md#approval-checkpoints) section now prompts for approval of the rough timeline, raw selects with trim handles, sound direction, complete rough composition, and checked export when the user directs the film. For music-led work the selected track shapes the rough assembly before picture timing is locked. The checkpoints describe the intended workflow. Observed approval behavior and creative outcomes remain unverified.
 
 ### 2026-11-30 — Laniakea sound-on production and finishing
 
