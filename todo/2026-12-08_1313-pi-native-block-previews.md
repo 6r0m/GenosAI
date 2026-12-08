@@ -1,15 +1,16 @@
 # Native Pi previews for Bash output and thinking
 
-**Status:** REVIEW REQUIRED. The isolated Compact Tools trial found custom-tool HTML export changes and hidden collapsed warnings. Managed selection and thinking previews remain separate decisions.
+**Status:** REVIEW REQUIRED. Compact Tools is the preferred tool-preview solution. Two upstream fixes are proposed. Managed rollout requires the accepted package and native Windows verification.
 
-**Scope:** Native Pi block previews, with a standalone plugin and pinned managed consumption as the conditional fallback
+**Scope:** Compact Tools truncation warnings and HTML export parity. Thinking previews are a separate investigation.
 
-**Stable documentation owners:** Pi owns native behavior if a change lands there. The standalone README would own fallback plugin behavior. [Managed Pi plugins](../agents/providers/pi/plugins/README.md) owns any later GenosAI acquisition and selection.
+**Stable documentation owners:** Compact Tools owns its renderer and supported tool coverage. Pi owns the render API and HTML export. [Managed Pi plugins](../agents/providers/pi/plugins/README.md) owns any later GenosAI acquisition and selection.
 
 ## Contents
 
 - [Goal and authority](#goal)
 - [Verified evidence](#verified-evidence)
+- [Compact Tools trial results](#compact-tools-trial-results)
 - [Current architecture and source of truth](#current-architecture-and-source-of-truth)
 - [Decision and invariants](#decision)
 - [Implementation tasks](#implementation-tasks)
@@ -18,7 +19,7 @@
 
 ## Goal
 
-A collapsed thinking block and a collapsed Bash block each occupy a few visual rows in Pi's native transcript. The Bash budget includes the command, output and expansion hint. Clicking either block shows its full native view and leaves other blocks alone.
+Use Compact Tools' two-line Bash display with independent expansion. Preserve an indication of native output truncation while collapsed and retain complete custom-tool HTML exports. Keep the separately collapsible thinking preview as an independent goal.
 
 ## Authority register
 
@@ -50,8 +51,9 @@ A collapsed thinking block and a collapsed Bash block each occupy a few visual r
   - Reason: Not stated.
   - Date/source: 2026-12-08, technical approval.
 
-- **D8** Perform the reuse-first assessment before implementing an independent plugin. Prefer a native Pi contribution, then adapting an existing plugin. Proceed independently only if the approved behavior is evidenced and the comparative complexity and maintenance burden are lower.
+- **D8 [SUPERSEDED IN PART by D12]** Perform the reuse-first assessment before implementing an independent plugin. Prefer a native Pi contribution, then adapting an existing plugin. Proceed independently only if the approved behavior is evidenced and the comparative complexity and maintenance burden are lower.
   - Supersedes in part: D4 and D5, as described in their effects.
+  - Effect: D12 gives Compact Tools priority for tool previews. The comparison requirement for any independent implementation survives.
   - Reason: Existing packages overlap with the requested behavior, and native Pi could own both preview limits.
   - Date/source: 2026-12-08, reuse-first review.
 - **D9** Do not create a repository or introduce a dependency merely for publication purposes.
@@ -68,6 +70,12 @@ A collapsed thinking block and a collapsed Bash block each occupy a few visual r
   - Reason: Not stated.
   - Date/source: 2026-12-08, isolated trial approval.
 
+- **D12** Prefer Compact Tools for tool previews and pursue the two fixes through its original maintainers. Preserve the existing two-line display and complete custom-tool exports. Verify native Windows before managed rollout and keep thinking previews separate.
+  - Supersedes in part: D8 gives way to Compact Tools first for this scope. D12 uses the existing display in place of the earlier Bash row and setting proposals in A2 and A3. The native visibility behavior in A3 remains in force.
+  - Effect: Investigate the warning indicator and export-safe renderer selection without a fork, UI redesign, new settings, or a Pi core change absent demonstrated necessity. Q4 gates external contact and Q3 gates adoption of a particular release.
+  - Reason: The isolated trial showed the existing plugin handles compact Bash and independent expansion.
+  - Date/source: 2026-12-08, Compact Tools preference and upstream improvement request.
+
 ### Operator gates
 
 - **Q1 [CLOSED by D6]** Should commands entered with `!` and `!!` also gain clickable previews? Default while open: A1. Supporting those commands would add a separate component and interaction decision.
@@ -76,6 +84,7 @@ A collapsed thinking block and a collapsed Bash block each occupy a few visual r
 - **Q4 [OPEN - BLOCKING]** Obtain operator authorization for the named upstream communication before posting. Pi's maintainer gate applies before a PR. This holds external contribution work only.
 - **Q5 [OPEN - BLOCKING]** If the native route is declined or the operator chooses to leave it, review a narrowly scoped adaptation before authorizing an isolated comparison with a standalone prototype. Promote an independent implementation only when that comparison supports D8.
 - **Q6 [OPEN - BLOCKING]** Approve the proposed whole-block acceptance contract in the Decision section before choosing a public API, setting or implementation. This gates replacing A2 and A3.
+  - Applicability: D12 sets the Bash display for this investigation. Q6 remains relevant to a separate thinking design or a return to the independent whole-block proposal.
 
 ### Working assumptions
 
@@ -87,7 +96,7 @@ A collapsed thinking block and a collapsed Bash block each occupy a few visual r
 
 ## Non-goals
 
-D2 and D9 apply. D6 bounds the affected tools. Transcript-wide focus modes, a GenosAI Pi pin change, transcript data format changes and tool result retention changes are outside this review. D8 and Q2–Q6 govern subsequent work.
+D2, D6, D9 and D12 apply. Transcript-wide focus modes, a GenosAI Pi pin change, transcript data format changes and changes to tool result retention are outside this review. The previous trial's wider tool coverage was accepted for evaluation. Permanent managed selection remains under Q3.
 
 ## Verified evidence
 
@@ -120,7 +129,7 @@ The source comparison below covers published package archives. D11 selects the u
 
 **Refuted premise:** The HTML tool renderer is used for built-in Bash. Its caller filters built-in Bash before prerendering. Custom tool calls still use the registry. The public Markdown transformer sees thinking only when Pi constructs its Markdown component. [Export filter](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/core/export-html/index.ts) · [Thinking component](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/modes/interactive/components/assistant-message.ts)
 
-**Unverified:** Native Windows behavior, runtime behavior of the other candidates, and maintainer interest. The fullscreen probes and Compact Tools trial exercised the pinned WSL 1.8.0 CLI. No managed plugin integration was tested.
+**Unverified:** Corrected package behavior, native Windows terminal acceptance, runtime behavior of the other candidates, and maintainer acceptance. The Compact Tools trial exercised the pinned WSL 1.8.0 CLI. No managed plugin integration was tested.
 
 ### Compact Tools trial results
 
@@ -135,6 +144,8 @@ The trial used stock and Compact Tools in a disposable WSL Pi 1.8.0 agent direct
 | Permission behavior | The existing guard denied a synthetic staging request with the scratch index empty, and allowed a scratch file write. Both behaved the same on stock and with Compact Tools. |
 | Rollback | Pi's package removal cleared the package and its dependency. Reopening the same session kept the transcript byte-identical and restored the stock custom-tool export. An unrelated scratch file survived. |
 
+A follow-up probe ran the actual Pi 1.8.0 session exporter and renderer resolver on WSL and native Windows Node. A synthetic global resolver removed the custom header marker. Limiting the resolver to `bash` restored the complete custom header and still selected the Bash wrapper. Both runtimes excluded `bash`, `read`, `write`, `edit` and `ls` from extension export prerendering and included PowerShell, `grep`, `find` and the custom tool. This establishes the selection boundary on the pin. The probe did not load a corrected Compact Tools release or exercise Windows terminal interactions. [Pi export filter](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/core/export-html/index.ts)
+
 ## Current architecture and source of truth
 
 - **Pi owns visibility, layout and output.** `ToolExecutionComponent` wraps its renderer in a native `MouseRegion`. Agent Bash places one width-aware `VisualLinePreview` in the collapsed result and emits warnings and timing as separate children. `AssistantMessageComponent.updateContent` builds one region per thinking run and owns its visibility overrides. `InteractiveMode` owns the global shortcuts. [Agent Bash renderer](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/core/tools/renderers/bash.ts) · [Tool row](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/modes/interactive/components/tool-execution.ts) · [Thinking row](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/modes/interactive/components/assistant-message.ts) · [Visual truncation](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/modes/interactive/components/visual-truncate.ts)
@@ -143,80 +154,70 @@ The trial used stock and Compact Tools in a disposable WSL Pi 1.8.0 agent direct
 
 ## Problem and root cause
 
-Pi applies the five-row Bash limit to the result. The command header is rendered separately at full length and can dominate a collapsed block. The native thinking row chooses full Markdown or the placeholder before the Markdown transformation stage. Manual `!` and `!!` use a separate [shell execution component](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/modes/interactive/components/bash-execution.ts) and remain outside D6.
+Compact Tools picks the first eligible line from the native rendered result and discards Pi's visual omission hints. For a long Bash result, Pi appends the truncation and spill-file warning after the preview, so the one-line selection hides the warning. In the export path, the global resolver also wraps custom tools. Their header is rendered once in collapsed state, and HTML expansion swaps only the result view. [Compact Tools renderer](https://github.com/nicknisi/pi-extensions/blob/main/packages/compact-tools/index.ts) · [Native Bash warnings](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/core/tools/renderers/bash.ts) · [HTML template](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/core/export-html/template.js)
 
 ## Decision
 
-**Trial finding under D11:** The unchanged package meets the Bash compactness and expansion goal. Its collapsed warnings and custom-tool HTML export differ from stock. Keep adoption open under Q3. The design below remains a proposal for a separate decision because the trial leaves those requirements unmet.
+1. **Truncation indication.** In Compact Tools' existing collapsed result line, reserve width for a small indicator when Pi's structured details identify actual native output truncation. For Bash, inspect `details.truncation.truncated` and the native full-output save error, using the public `BashToolDetails` shape. Preserve normal color and expansion controls. At narrow widths make room by trimming the excerpt first. Leave timing, paths and full diagnostics in the delegated expanded view. A normal five-row result preview and output that merely contains the word `Truncated` should produce no warning indicator. Other selected built-ins can use their own verified detail flags where they emit a native truncation warning. Avoid inferring metadata from ANSI, rendered strings or incidental viewport elision. Pi supplies structured details for streaming and completed shell results, including ordinary nonzero exits. Abort and timeout paths can surface text only. Keep the existing expanded error when structured detail is absent. [Public shell details and handling](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/core/tools/bash.ts)
+2. **Complete HTML export.** Prefer Compact Tools' existing public resolver with selection narrowed to explicitly supported, template-exported tool names on the pinned Pi. Use `bash` as the smallest proven set and confirm any added names against stock export on each supported Pi version. Return `next()` for other tools so their original renderers, including deeper extension resolvers, supply the HTML. This also leaves those tools at stock presentation in the TUI. Check whether the maintainer accepts that coverage trade-off. Pi 1.8.0 and the inspected `main` expose no target in `ToolRendererResolver` or `ToolRenderContext`. Session mode, expansion state and `isPartial` are unsuitable because interactive `/export` shares the resolver and the render state overlaps live rows. If preserving compact custom tools in the TUI becomes a requirement, evidence supports asking for an explicit interactive-only resolver option with the current default preserved. That Pi proposal is conditional. [Public renderer contract](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/core/extensions/types.ts) · [Session export](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/core/agent-session.ts)
 
-**Proposed UX under Q6:** Target at most three rendered rows for a normal collapsed block, measured after terminal wrapping. Count the header, excerpt, any expansion hint and spacing inside the block. The surrounding transcript separator sits outside the block. Use the existing Pi styling and controls.
+**Maintainer check.** The public issues and pull requests searched yielded no decision on either fix. The maintainer has moved Compact Tools to published Pi APIs and documents a two-line display across tools. That supports the warning change's fit and makes the narrower selection a behavior change to discuss. Under Q4, seek the maintainer's preference on the two changes separately. Use the short warning and custom-header reproductions, the two-line and native-export acceptance tests, and an explicit coverage trade-off. Follow the repository's conventional PR title and changeset rules for any later authorized contribution. [Compact Tools behavior](https://github.com/nicknisi/pi-extensions/blob/main/packages/compact-tools/README.md) · [Public API adoption](https://github.com/nicknisi/pi-extensions/pull/235) · [Contribution instructions](https://github.com/nicknisi/pi-extensions/blob/main/AGENTS.md)
 
-- **Agent Bash:** One command row, one output tail row and a combined expansion hint when content is hidden. Short content can use the space available without a hint. Preserve visible failures and native truncation or full-output warnings even when they take the block over budget. Review normal timing placement in the compact view under Q6. The expanded view keeps native timing, the full command and all output still available to Pi.
-- **Thinking:** Up to two visual rows of native themed Markdown and a hint when content is hidden. Keep Pi's `hideThinkingBlock` preference, the empty-label suppression behavior and independent clicks. The expanded view keeps the full available thinking. Assistant answer text keeps its native rendering.
-- **Configuration:** Prove the visual contract at three rows first. A shared opt-in `previewLines` value is a proposal. Defer naming, validation and the decision to make the value configurable until the UX is reviewed.
-
-**Implementation candidates:**
-
-- **Agent Bash:** `registerToolRenderer()` can compose the existing `renderCall()` and `renderResult()` with native clicks and delegate both expanded slots. Compact Tools demonstrates this public route. Built-in Bash HTML uses Pi's own template. Any candidate that also wraps other tools must verify their HTML independently. A header-only wrapper cannot meet D10 because the stock result can itself use five rows plus chrome.
-- **Thinking:** The collapsed branch needs preview support. If an upstream UI control is warranted after Q6, follow the existing `ExtensionUIContext.setHiddenThinkingLabel()` lifecycle for existing and streaming rows, redraws and reset. Apply the preview without resetting per-run overrides. A guarded standalone adapter remains conditional under D8. [Interactive UI lifecycle](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/modes/interactive/interactive-mode.ts)
-- **Upstream and local work:** Issue #5137 records multiline Bash headers as a symptom and was closed after triage for its broader header-only tool proposal. Discussion #1576 asks for configurable result previews. Neither establishes approval for this design. Q4 gates external contact and Q5 gates the local comparison. An authorized local comparison can proceed while upstream is pending. [Issue #5137](https://github.com/earendil-works/pi/issues/5137) · [Discussion #1576](https://github.com/earendil-works/pi/discussions/1576)
+**Thinking preview.** Keep Q6 and the prior rendered Markdown head-preview proposal available for a separate decision. Preserve `hideThinkingBlock`, empty-label suppression and per-run mouse handling. Compact Tools owns tool rows only. [Native thinking component](https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/src/modes/interactive/components/assistant-message.ts)
 
 ### Premise / KISS gate
 
-Pi already owns both render paths, width handling and expansion state. The Q6 proposal replaces separate header and result targets with one visible block budget. It gives up independent Bash result-height tuning in the first version. A public Bash wrapper needs a supported export boundary and a way to coordinate both render slots. Use the proof to count actual internal seams before choosing either route. A maintained Pi fork remains outside this plan.
+Compact Tools already owns width handling and the two-line wrapper. One conditional status on the existing output row and one selection check at its existing resolver are enough for the demonstrated scope. The narrow resolver gives up compact custom-tool rendering in the TUI. It needs no settings, new registry, lifecycle hook, duplicate exporter or GenosAI renderer. Verify supported names at Pi upgrade because the export exception list is a Pi implementation detail.
 
 ### Alternatives considered
 
-1. **Adapt an existing plugin:** After Q5, check the candidates above against the selected scope. For Compact Tools, assess whether it can coordinate header and result while delegating the expanded view and preserving the native tool shell and HTML. For Thinking Fold, assess an opt-in mode that preserves stock per-run clicks and visibility and suppresses the timer. Both must meet the approved matrix before adoption.
-2. **Standalone fallback:** If Q5 is satisfied and comparative proof meets D8, keep one entrypoint independent of GenosAI. Prefer proven public hooks and guard each required internal seam with version and shape checks, native fallback, and idempotent teardown. D4–D5 bound ownership and release ordering. [Pi extension hooks](https://docs.pi.dev/latest/extensions)
+1. **Keep the global wrapper.** Preserves broad compaction but the trial showed it loses custom-header detail in HTML. Delegating only the expanded result cannot restore that header.
+2. **Request interactive-only selection from Pi.** Would preserve broad compaction and allow the native export to use downstream renderers. Reconsider only if the maintainer rejects the narrower coverage and that coverage is required. Keep Pi core and forks outside the current work.
 
 ## Required invariants
 
-1. Preserve Pi's native block order, colors, Markdown, failure and warning visibility, expand/collapse callbacks and keyboard actions. Preserve the full expanded view, including timing. Q6 defines the permitted changes to collapsed spacing, excerpts and hints.
+1. Retain the existing Compact Tools two-line frame, Pi colors, failure visibility, fullscreen per-block click and native keyboard toggle. Preserve the full delegated expanded view, including timing, all content available to Pi and diagnostic details. A native truncation indicator fits on the existing result row.
 2. Keep the existing tool definition, command execution, permission decisions, exit status, model payloads, and session data. The extension adds no execution, network, storage, or provider hooks.
 3. Preserve native settings precedence. An enabled thinking preview changes the look of a block Pi already considers collapsed. Expanding one block leaves the other blocks and the saved preference alone.
-4. Preserve A4. The standalone extension runs in ordinary Pi with only Pi's own APIs and runtime modules. It takes no GenosAI configuration, launcher, profile, model, route, credential, or image-engine dependency. Later managed consumption preserves existing plugin acquisition, permissions, and provider checks.
+4. Preserve A4. Keep Compact Tools independently usable through Pi. GenosAI's later role is optional release acquisition and selection, with permission checks still required.
 5. Keep version mismatch, missing components, foreign renderers, or successful removal recoverable through native presentation. Keep diagnostics free of transcript content and local identities.
 
 ## Implementation tasks
 
-1. **Isolated trial, D11:** Complete. Review the observed trade-offs before choosing an adoption path. No custom implementation follows from this approval.
-2. **UX review, Q6:** Confirm the visible budget, overflow hint, short-block behavior, warning exceptions and timing before choosing an API or a setting.
-3. **Reuse and public-API comparison, Q5:** Capture the Pi 1.8.0 stock baseline for the confirmed contract. Reassess the existing candidates, then check whether the public Bash resolver can compose the header and result without changing exports. Measure retained internal dependencies, changes to native presentation and click handling, and upgrade and rollback burden. Review with the relevant maintainer before depending on an adapted artifact. Q4 is independent of local work.
-4. **Native Pi, Q4:** If a feature gap remains, ask for maintainer direction on the smallest Pi-owned change after the UX review. Follow Pi's contribution gate and run its targeted tests, `npm run check` and `./test.sh` before a PR. Use released native support once it passes the acceptance matrix. Review any runtime upgrade independently.
-5. **Standalone fallback, Q5 then Q2–Q3:** If the comparison supports D8, prove the smallest candidate in isolation against Pi 1.8.0. Keep rendering and its configuration independent of GenosAI. Proceed beyond that proof only after behavioral and visual acceptance. Review the proposed MIT license with provenance and dependency terms under Q2 before any publication. After authorized publication, integrate an exact version and verified artifact through the existing managed Pi plugin mechanism under Q3.
-6. **Community sharing, Q4:** After an independently usable release passes clean-home installation, use only an explicitly authorized destination and post. Include verified installation instructions, the tested Pi version and a synthetic collapsed/expanded screenshot. Describe exactly which Bash and thinking behavior the release covers. Discussion #1576 is relevant to output previews and covers tools outside D6.
+1. **Isolated trial, D11:** Complete. Use the captured stock and 0.3.5 behaviors as controls for both fixes.
+2. **Upstream direction, Q4:** Ask the Compact Tools maintainer about the warning marker and export-safe scope using the Decision evidence. Keep the two fixes independently reviewable. If broader TUI coverage is required, record the specific gap before considering a narrow Pi registration change. Leave Q5 and Q6 on their separate paths.
+3. **Compact Tools contribution:** Once approved for implementation, work in the existing package and test files. Add a changeset for each user-facing change as appropriate. Run `pnpm test -- packages/compact-tools/index.test.ts`, `pnpm typecheck`, `pnpm lint`, and the repository's formatting check. Use a conventional PR title for any authorized submission. [Compact Tools development](https://github.com/nicknisi/pi-extensions/blob/main/packages/compact-tools/README.md#development) · [Upstream instructions](https://github.com/nicknisi/pi-extensions/blob/main/AGENTS.md)
+4. **Isolated acceptance before Q3:** Prove the accepted package on the pinned WSL and native Windows terminals and repeat against the exact published artifact through Pi's ordinary install route. Record screenshots, export parity, permission behavior and rollback before any managed rollout.
+5. **Managed rollout, Q3:** Review an exact release and its integrity after acceptance. Use GenosAI's managed selection mechanism for the approved release and run the installed-provider checks. Keep rendering code and tool metadata interpretation in the upstream package.
 
 ## Test-first and verification plan
 
 ### Red evidence
 
-| Case | Kind | Expected result on stock Pi |
+| Case | Kind | Evidence and expected behavior |
 |---|---|---|
-| Whole agent-run Bash block | Acceptance | Use a long wrapped command with a tagged multiline heredoc and 25 tagged output rows. Stock retains the full header and five result rows. For Q6, count the complete collapsed block at fixed widths, including the hint and internal spacing, while streaming and after completion. Check that the normal case fits the budget and expansion restores the full native command and result. |
-| Short Bash, failures and warnings | Regression guard | Include short and empty output, a failing call, and native truncation or full-output warnings. Exercise Unicode and ANSI at narrow widths. A hint appears only when content is hidden. Failures and warnings stay visible even when the approved exception exceeds the budget. |
-| Two thinking runs with prose between them | Acceptance | Each collapsed run shows only a placeholder. Check the rendered Markdown head and hint against the approved budget. Clicking one run keeps its sibling collapsed, and a second click recollapses it. Keep assistant prose and empty-label suppression at stock behavior. |
-| Native defaults and preferences | Regression guard | Stock has the existing `hideThinkingBlock` preference. Verify it and native Bash expansion behavior when the feature is inactive. Exercise reload, removal and invalid input if a setting is selected. |
-| HTML export and noninteractive output | Regression guard | Export from the enabled TUI with `/export`. Assert that the complete command includes the final heredoc marker and both native output views remain intact. A control that truncates the HTML header must fail. Exercise print, JSON and RPC using the same synthetic session and compare stored session and request data. |
-| Visual parity | Reviewer check | At the same width and theme, compare partial and settled rows, headings, ANSI styling, warnings, assistant prose, and native expanded views. Screen height is the requested difference. |
+| Truncation indication | Regression guard | Unchanged 0.3.5 hides the stock warning for 2,015 tagged Bash lines. Require a marker within the existing result row for native line and byte truncation and the full-output save error, using synthetic typed details for the latter. Cover streaming and final results, a nonzero exit, narrow width, ordinary output and warning-shaped stdout. Expansion still shows the native warning, path or save error. |
+| Export parity | Regression guard | In the active TUI, export the same multiline Bash and custom tool with and without the candidate. Verify a final heredoc marker, the full retained result, a distinct final custom-header marker and the expanded custom result. The unchanged instance must fail the custom-header check. Include a selected built-in and an excluded non-template tool and verify downstream renderers still run. The same test must catch accidental selector broadening after a Pi upgrade. |
+| Existing compact interaction | Acceptance | Compare stock, 0.3.5 and candidate at the same width. Verify two content rows, a visible running preview, failure color, only the clicked block expanding, `Ctrl+O`, and complete expanded command and result. Confirm routine timing and diagnostics stay collapsed and thinking visibility follows stock. |
+| Permission and rollback | Regression guard | Keep the local allowed write, denied scratch staging with an empty index, saved session parity and removal checks from D11. Check print, JSON and RPC with the same synthetic state and confirm no change to dispatch or outputs. |
 
 ### Green evidence
 
-- Run the same focused component and bundled-terminal fixtures with the candidate native build or, if approved, the standalone entrypoint. Check independent Bash and thinking toggles, native keyboard behavior, resize, resumed sessions, other tools, manual shell, companion custom renderers and unsupported seams. Check repeat loading and teardown. Use stored synthetic sessions or a loopback provider only.
-- On WSL and native Windows use the Pi 1.8.0 baseline and the approved candidate in fullscreen with real terminal mouse input. Capture fixed-width before and after frames, verify independent click handling, and confirm regular-mode keyboard behavior. Exercise HTML and noninteractive modes on the same fixtures, with a known-bad control. Record any unverified platform or interaction explicitly before Q2.
+- Run the same component and bundled-terminal fixtures against the accepted package using stored synthetic sessions or a loopback provider. Check repeat loading, resume, removal, other tools and manual shell.
+- Before managed rollout, run the exact package on WSL and native Windows Pi 1.8.0 in fullscreen with real mouse input, plus regular-mode `Ctrl+O`. Capture fixed-width screenshots of streaming, failure, the collapsed warning, expanded content and a neighboring block. Use the native Windows shell path and permission adapter, full HTML export and clean install/removal. The Windows exporter probe proves resolver routing only.
 - Apply the existing native Pi configuration, adapter, local endpoint, and permission checks to the later managed phase. Also run `make check`, `git diff --check`, and the repository offline suite for that phase. Run platform suites sequentially and compare unrelated failures with the same-host baseline. [GenosAI Pi verification](../agents/tests/providers/pi/README.md)
 
 ## Documentation plan
 
-For a native contribution, Pi's usage docs own the preview behavior and any option semantics. For a standalone fallback, its README owns loading, options, compatibility, and fallback. Document `hideThinkingBlock: true` in Pi's own `settings.json`, or Pi's `Ctrl+T` toggle, to start with thinking collapsed. Bash starts collapsed in stock Pi. The feature keeps ownership of the visibility preference with Pi. Any later [managed plugin documentation](../agents/providers/pi/plugins/README.md) describes acquisition, pin, selection, and rollback and links to the behavior owner.
+The upstream Compact Tools README owns supported tools, warning behavior and export compatibility. A later [managed plugin documentation](../agents/providers/pi/plugins/README.md) update owns acquisition, pin, selection and rollback. Pi continues to own the thinking preference, including how `hideThinkingBlock` or `Ctrl+T` makes a block start collapsed.
 
 ## Rollout and rollback
 
-Capture and compare behavior in synthetic Pi homes. Document how to disable any opt-in native behavior while retaining Pi's visibility preference. For a standalone candidate, remove its optional selection and restart Pi. If a released Pi version eventually supports both previews, rerun the same acceptance matrix with stock Pi and verify the user's native visibility preference through the switch before retiring the optional managed dependency. Publication, community sharing, and managed rollout remain subject to their own gates.
+Capture and compare behavior in synthetic Pi homes. `pi remove` and restart must restore stock TUI and custom export without changing the saved session. Later managed rollback removes the optional selection through its owner and restarts Pi. Before any managed rollout or Pi pin change, rerun the export and renderer selection checks against the exact Pi and package pair.
 
 ## Completion criteria
 
-The selected route meets the approved UX under Q6 and D1, D2, D6–D8 and D10 on WSL and native Windows. Record complete collapsed block heights, native expansion, warning visibility, stock defaults, HTML export parity and noninteractive parity. A native result is available through a released Pi version. For the standalone route, comparative proof satisfies D8, publication requires Q2 and clean-home artifact verification, and managed completion requires Q3, pin and integrity evidence, and passing installed-route checks.
+An accepted Compact Tools release meets D12 and the verification matrix on WSL and native Windows. Record two-line display, streaming, native expansion, warning visibility, complete HTML export, permission parity and rollback. Managed work additionally requires Q3, an exact pin with integrity evidence, and passing installed-route checks. Thinking preview work closes separately.
 
 ## Review record
 
@@ -254,3 +255,9 @@ The selected route meets the approved UX under Q6 and D1, D2, D6–D8 and D10 on
 - D11 authorizes evaluation of the published package. Q3 remains open for managed adoption.
 - Corrected the Bash HTML analysis at the export filter. The plugin's effect on the custom tool's rendered HTML was observed separately.
 - Recorded the stock and plugin runtime comparison, permission checks and native rollback above. Kept thinking work separate.
+
+### 2026-12-08 - Compact Tools upstream fixes
+
+- D12 gives the existing plugin priority and keeps its two-line display. Moved the old shared row-setting proposal out of the active Bash path.
+- Verified the export resolver boundary with a known-bad global wrapper and Bash-only selection on both installed Pi runtimes. Native Windows terminal acceptance of the corrected release remains required.
+- Checked public maintainer history and contribution rules. Acceptance of either change remains open under Q4.
