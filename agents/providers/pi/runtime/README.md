@@ -7,8 +7,7 @@ owns its schema, pinned-catalog validation and the owned native authentication/m
 The pinned Pi release requires Node 22.19 or newer; the lifecycle configuration selects the interpreter
 used on each platform.
 On Linux/WSL, a missing preferred interpreter falls back to `node` on `PATH`; acquisition uses
-its sibling `npm`, or `npm` on `PATH`, with package engine requirements enforced. Native package
-install/remove and managed launch disable Pi telemetry explicitly.
+its sibling `npm`, or `npm` on `PATH`, with package engine requirements enforced.
 
 ## Contents
 
@@ -266,7 +265,8 @@ Credential files belong to [the local secret owner](../../../../secrets/README.m
 references only. Platform-specific auth commands defer key access to Pi; no plaintext key is copied to
 tracked config or logs, and no global API-key environment variable is installed. Installation does not require a credential file or create a placeholder. Model-session launch requires a
 readable regular credential file; validation uses metadata without reading its contents.
-Pi install telemetry is disabled. Provider account budgets remain operator-managed.
+Pi does not report installs. The lifecycle retains ownership checks for the legacy `PI_TELEMETRY`
+environment setting. Provider account budgets remain operator-managed.
 
 Each profile's `auth.json` and optional `models.json` are projections. A SOT ownership record identifies
 managed entries and common-resource references. Selecting another profile leaves these files alone.

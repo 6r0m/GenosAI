@@ -31,7 +31,7 @@ fs.symlinkSync(fs.realpathSync(aiDir),path.join(prefixRoot,'node_modules/@earend
 if(!win){const node=path.join(home,'.nvm/versions/node/v24.8.0/bin/node');fs.mkdirSync(path.dirname(node),{recursive:true});fs.symlinkSync(process.execPath,node);}
 const baseAgent=path.join(home,'.pi/agent');let agent=baseAgent;fs.mkdirSync(agent,{recursive:true});
 fs.symlinkSync(fs.realpathSync(path.join(agents,'AGENTS.md')),path.join(agent,'AGENTS.md'));
-fs.writeFileSync(path.join(agent,'settings.json'),JSON.stringify({packages:[agents],retry:{enabled:false,provider:{maxRetries:0}},compaction:{enabled:false},cacheWarming:'off',enableInstallTelemetry:false}));
+fs.writeFileSync(path.join(agent,'settings.json'),JSON.stringify({packages:[agents],retry:{enabled:false,provider:{maxRetries:0}},compaction:{enabled:false},cacheWarming:'off',enableAnalytics:false}));
 fs.mkdirSync(path.join(root,'secrets'));for(const name of ['primary','alternate'])fs.writeFileSync(path.join(root,'secrets',name+'.key'),'synthetic-endpoint-key');
 const fixture=path.join(root,'selection.mjs');fs.writeFileSync(fixture,"export default pi=>{pi.on('agent_start',async()=>{if(process.env.PI_TEST_BARRIER)await fetch(process.env.PI_TEST_BARRIER);});pi.on('before_provider_request',(event,ctx)=>({...event.payload,max_tokens:2048,pi_thinking_level:ctx.thinkingLevel}));}");
 const requests=[];

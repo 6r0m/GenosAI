@@ -59,7 +59,7 @@ async function run(config) {
  };
  save();
  const sdk=await import(pathToFileURL(index));
- const settings=sdk.SettingsManager.inMemory({packages:[root],retry:{enabled:false,maxRetries:0,provider:{maxRetries:mode==='retry-control'?1:0}},compaction:{enabled:false},cacheWarming:'off',enableInstallTelemetry:false});
+ const settings=sdk.SettingsManager.inMemory({packages:[root],retry:{enabled:false,maxRetries:0,provider:{maxRetries:mode==='retry-control'?1:0}},compaction:{enabled:false},cacheWarming:'off',enableAnalytics:false});
  assert.equal(settings.getRetryEnabled(),false);assert.equal(settings.getCompactionSettings().enabled,false);
  assert.equal(settings.getCacheWarmingMode(),'off');assert.equal(settings.getProviderRetrySettings().maxRetries,mode==='retry-control'?1:0);
  const loader=new sdk.DefaultResourceLoader({cwd:directory,agentDir,settingsManager:settings,additionalExtensionPaths:[fixture]});
@@ -70,7 +70,7 @@ async function run(config) {
  const architect=skills.find(s=>s.name==='architect');assert.ok(fs.existsSync(path.resolve(path.dirname(architect.filePath),'../.shared/review-contract.md')));
  const instructions=loader.getAgentsFiles().agentsFiles;
  assert.ok(instructions.some(f=>path.resolve(f.path)===path.resolve(agentDir,'AGENTS.md')));
- assert.ok(instructions.some(f=>path.resolve(f.path)===path.resolve(root,'AGENTS.md')));
+ assert.ok(instructions.some(f=>path.resolve(f.path)===path.resolve(directory,'AGENTS.md')));
  const runtime=await sdk.ModelRuntime.create({authPath:path.join(agentDir,'auth.json'),modelsPath:path.join(agentDir,'models.json'),allowModelNetwork:false,refreshOnCreate:false});
  if(runtime.getError())throw Error('native model configuration unavailable');
  const selected=runtime.getModel(provider,identity);assert.ok(selected,'selected native model unavailable');

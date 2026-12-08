@@ -11,7 +11,8 @@ import {launchBounded} from './live.js';
 
 const cli=path.resolve(process.argv[2]);
 const nativeRoot=path.resolve(path.dirname(cli),'../..');
-assert.equal(JSON.parse(fs.readFileSync(path.join(nativeRoot,'package.json'))).version,'1.5.2');
+const pinnedVersion=JSON.parse(fs.readFileSync(new URL('../../../providers/pi/runtime/install-lock/package.json',import.meta.url),'utf8')).version;
+assert.equal(JSON.parse(fs.readFileSync(path.join(nativeRoot,'package.json'))).version,pinnedVersion);
 const {SessionManager}=await import(pathToFileURL(path.join(nativeRoot,'dist/core/session-manager.js')));
 const {normalizeToolResultImages}=await import(pathToFileURL(path.join(nativeRoot,'dist/utils/tool-result-images.js')));
 const scratch=fileURLToPath(new URL('../../../../tmp/',import.meta.url));
@@ -139,7 +140,7 @@ async function run(name, options, {keepRecentTokens=128, file=seed(), expectedPr
   fs.writeFileSync(path.join(agent,'settings.json'),JSON.stringify({
     retry:{enabled:true,maxRetries:1,provider:{maxRetries:1,timeoutMs:3000}},
     compaction:{enabled:true,keepRecentTokens},
-    cacheWarming:'off',enableInstallTelemetry:false,
+    cacheWarming:'off',enableAnalytics:false,
   }));
   const before=fs.readFileSync(file,'utf8').trimEnd().split('\n');
   const streamFile=path.join(root,name+'.log');

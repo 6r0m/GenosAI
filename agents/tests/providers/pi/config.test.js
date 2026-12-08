@@ -8,6 +8,7 @@ import {resolveShell} from '../../../providers/pi/permissions/adapter.js';
 import {configure} from '../../../providers/pi/runtime/configure.js';
 import {pluginLaunch,pluginOptions,selectPlugins} from '../../../providers/pi/runtime/plugins.js';
 const scratch=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../../tmp');
+const pinnedVersion=JSON.parse(fs.readFileSync(new URL('../../../providers/pi/runtime/install-lock/package.json',import.meta.url),'utf8')).version;
 const one=(provider='deepseek',model='a',credential='secrets/a.key')=>({active:'first',profiles:{first:{provider,model,credential}}});
 function fixture(t) {
  const root=fs.mkdtempSync(path.join(scratch,'pi-profile Юникод-'));
@@ -102,7 +103,7 @@ test('scoped retry policy is projected after package registration and records fi
  assert.deepEqual(read({dir},'agents-sot-state.json').retryPolicy,retryPolicy);
 });
 test('installed Pi loads the wrapper thinking display default and retains a saved override', {skip:!process.env.PI_TEST_NATIVE_CLI},async t=>{
- const o={...fixture(t),cli:process.env.PI_TEST_NATIVE_CLI,expected:'1.5.2',profileScope:true,profiles:one('deepseek','deepseek-flash')};
+ const o={...fixture(t),cli:process.env.PI_TEST_NATIVE_CLI,expected:pinnedVersion,profileScope:true,profiles:one('deepseek','deepseek-flash')};
  const {agentDir:dir}=await configure(o),pkg=path.resolve(path.dirname(o.cli),'../..');
  const {SettingsManager}=await import(pathToFileURL(path.join(pkg,'dist/core/settings-manager.js')).href);
  assert.equal(SettingsManager.create(o.root,dir).getHideThinkingBlock(),false);
@@ -213,7 +214,7 @@ test('scoped retry validation and inspection do not apply a changed policy',asyn
  await configure(o);assert.deepEqual(read({dir},'settings.json').retry,{...retryPolicy,maxRetries:6});
 });
 test('installed Pi retry settings use the native lock, load normally and preserve concurrent writes', {skip:!process.env.PI_TEST_NATIVE_CLI},async t=>{
- const o={...fixture(t),cli:process.env.PI_TEST_NATIVE_CLI,expected:'1.5.2',profileScope:true,profiles:one('deepseek','deepseek-flash')};
+ const o={...fixture(t),cli:process.env.PI_TEST_NATIVE_CLI,expected:pinnedVersion,profileScope:true,profiles:one('deepseek','deepseek-flash')};
  const {agentDir:dir}=await configure(o),pkg=path.resolve(path.dirname(o.cli),'../..');
  const moduleUrl=pathToFileURL(path.join(pkg,'dist/core/settings-manager.js')).href;
  const {SettingsManager}=await import(moduleUrl);

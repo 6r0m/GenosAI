@@ -8,7 +8,12 @@ const loader=new DefaultResourceLoader({cwd:root,agentDir,settingsManager:Settin
 await loader.reload();
 assert.deepEqual(loader.getExtensions().errors,[]);
 const skills=loader.getSkills().skills;
-assert.equal(skills.length,7);
+const skillRoot=path.join(root,'skills');
+const expectedSkills=fs.readdirSync(skillRoot,{withFileTypes:true})
+ .filter(entry=>entry.isDirectory()&&entry.name!=='synced')
+ .map(entry=>path.join(skillRoot,entry.name,'SKILL.md'))
+ .filter(file=>fs.existsSync(file));
+assert.deepEqual(skills.map(skill=>path.resolve(skill.filePath)).sort(),expectedSkills.sort());
 assert.ok(skills.every(s=>!s.filePath.replaceAll('\\','/').includes('/synced/')));
 const architect=skills.find(s=>s.name==='architect');
 assert.ok(fs.existsSync(path.resolve(path.dirname(architect.filePath),'../.shared/review-contract.md')));

@@ -7,7 +7,7 @@ register_provider pi .pi/agent AGENTS.md package pi
 CLAUDE_LIFECYCLE_REL='providers/claude/lifecycle.sh'
 CODEX_LIFECYCLE_REL='providers/codex/lifecycle.sh'
 PI_LIFECYCLE_REL='providers/pi/lifecycle.sh'
-PI_PACKAGE='@earendil-works/pi-coding-agent@1.5.2'
+PI_PACKAGE='@earendil-works/pi-coding-agent@1.8.0'
 PI_NODE_REL='.nvm/versions/node/v24.8.0/bin/node'
 PI_PREFIX_REL='.local/share/pi-sot'
 PI_LAUNCHER_REL='.local/bin/pi-sot'

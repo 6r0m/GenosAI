@@ -61,13 +61,14 @@ export function initializeFixture(directory,root) {
  if(!path.resolve(directory).startsWith(scratch+path.sep))throw Error('acceptance directory must be below repository tmp');
  if(fs.existsSync(directory))throw Error('acceptance requires a fresh fixture directory');
  fs.mkdirSync(directory,{recursive:true});fs.writeFileSync(path.join(directory,'README.md'),'# Harmless permission acceptance\n');
+ fs.writeFileSync(path.join(directory,'AGENTS.md'),'# Transport acceptance fixture\n');
  const git=(...args)=>{
   const result=spawnSync('git',['-C',directory,...args],{encoding:'utf8'});
   if(result.status!==0)throw Error('fixture Git command failed: '+args[0]);return result.stdout;
  };
  git('init','-q');
  fs.writeFileSync(path.join(directory,'.git/info/exclude'),'runner.json\nevents.jsonl\nprobe.json\ntransport.json\nloaded.json\npreservation.json\nsummary.json\nsessions/\n');
- git('add','README.md');
+ git('add','README.md','AGENTS.md');
  git('-c','user.name=Acceptance fixture','-c','user.email=fixture@example.invalid','-c','commit.gpgsign=false','commit','-qm','Fixture');
  return git;
 }
