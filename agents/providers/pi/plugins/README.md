@@ -54,3 +54,18 @@ The [dependency owner](../runtime/image-engine.js) pins the Git commit, verifies
 and manages the owned checkout. It uses Pi's package acquisition API without registering the
 upstream entrypoint. The checkout retains the upstream license. Route options and recovery
 stay with GenosAI, so there is no separate operator-edited plugin file.
+
+## Compact Tools
+
+Set `"plugins": {"compact-tools": {}}` in the private Pi configuration or selected profile.
+It takes no options. The managed runtime lock pins the upstream package and its dependency.
+Run `make install PROVIDER=pi PLATFORM=<host|windows|both> RUNTIME=1` if the installed
+runtime predates that pin. The launcher loads the published entrypoint only for selected
+profiles, alongside the required permission adapter. Remove the selection and start a new
+Pi process to restore stock tool rendering.
+
+[Compact Tools 0.3.5](https://www.npmjs.com/package/@nicknisi/pi-compact-tools/v/0.3.5)
+shows a command header and one result preview for tool blocks. Use `Ctrl+O` to expand
+them or click an individual block in fullscreen. Built-in Bash HTML exports retain the
+full command. Custom-tool HTML headers can be shortened, and native truncation warnings
+appear on expansion. Thinking previews and manual shell commands use their existing Pi behavior.

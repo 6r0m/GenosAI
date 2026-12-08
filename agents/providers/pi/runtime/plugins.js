@@ -3,12 +3,50 @@ import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {imageEngine} from './image-engine.js';
 
+const compactToolsPackage = '@nicknisi/pi-compact-tools';
+const compactToolsShared = '@nicknisi/pi-shared';
+const compactToolsUnavailable = 'pinned compact-tools runtime dependency missing or invalid; run make install PROVIDER=pi RUNTIME=1';
+
+export function compactToolsEntrypoint(cli) {
+  if (!cli) throw Error(compactToolsUnavailable);
+  const modules = path.resolve(path.dirname(cli), '../../../..');
+  const lock = JSON.parse(fs.readFileSync(new URL('./install-lock/package-lock.json', import.meta.url), 'utf8'));
+  for (const [name, entry] of [[compactToolsPackage, 'index.ts'], [compactToolsShared, 'dist/index.js']]) {
+    const version = lock.packages?.[`node_modules/${name}`]?.version;
+    const dir = path.join(modules, name);
+    const entrypoint = path.join(dir, entry);
+    const manifest = path.join(dir, 'package.json');
+    if (!version || !fs.lstatSync(path.dirname(dir), {throwIfNoEntry:false})?.isDirectory() ||
+        !fs.lstatSync(dir, {throwIfNoEntry:false})?.isDirectory() ||
+        !fs.lstatSync(path.dirname(entrypoint), {throwIfNoEntry:false})?.isDirectory() ||
+        !fs.lstatSync(manifest, {throwIfNoEntry:false})?.isFile() ||
+        !fs.lstatSync(entrypoint, {throwIfNoEntry:false})?.isFile()) throw Error(compactToolsUnavailable);
+    let installed;
+    try { installed = JSON.parse(fs.readFileSync(manifest, 'utf8')); }
+    catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+      throw Error(compactToolsUnavailable, {cause:error});
+    }
+    if (installed?.name !== name || installed.version !== version) {
+      throw Error(compactToolsUnavailable);
+    }
+  }
+  return path.join(modules, compactToolsPackage, 'index.ts');
+}
+
 const imageBudgetKeys = new Set([
   'maxRequestBytes', 'maxImages', 'maxInlineImageBytes', 'maxImageDimension',
   'denseImageCount', 'denseImageDimension', 'protectRecent', 'compress',
   'compressMaxDimension', 'compressMaxBytes',
 ]);
 const registry = {
+  'compact-tools': {
+    runtimeEntrypoint: compactToolsEntrypoint,
+    routeOptions: false,
+    validateOptions(options) {
+      if (Object.keys(options).length) throw Error('compact-tools has no options');
+    },
+  },
   'image-budget': {
     entrypoint: fileURLToPath(new URL('../plugins/image-budget.ts', import.meta.url)),
     validateOptions(options) {
@@ -55,21 +93,24 @@ export function selectPlugins(global, profile, definitions = registry) {
     .filter(id => Object.hasOwn(global, id) || Object.hasOwn(profile, id))
     .map(id => {
       const options = {...global[id], ...profile[id]};
-      definitions[id].validateSelection(options);
+      definitions[id].validateSelection?.(options);
       return [id, options];
     }));
 }
 
-export function pluginLaunch(plugins, model, profile, definitions = registry, engineOwner) {
-  if (!Object.keys(plugins).length) return {entries: [], options: ''};
-  const entries = Object.keys(plugins).map(id => {
+export function pluginLaunch(plugins, model, profile, definitions = registry, runtime) {
+  const selected = Object.keys(plugins);
+  const entries = selected.flatMap(id => {
     const definition = definitions[id];
-    definition.validateModel(model);
-    if (!fs.statSync(definition.entrypoint).isFile()) throw Error('missing managed Pi plugin: ' + id);
-    return definition.entrypoint;
+    definition.validateModel?.(model);
+    if (definition.runtimeEntrypoint && !runtime) return [];
+    const entrypoint = definition.runtimeEntrypoint ? definition.runtimeEntrypoint(runtime.cli) : definition.entrypoint;
+    if (!fs.statSync(entrypoint).isFile()) throw Error('missing managed Pi plugin: ' + id);
+    return [entrypoint];
   });
+  if (!selected.some(id => definitions[id].routeOptions !== false)) return {entries, options: ''};
   const route = {provider: model.provider, id: model.id, api: model.api, baseUrl: normalizeEndpoint(model.baseUrl)};
-  const engine = engineOwner && Object.hasOwn(plugins,'image-budget') ? imageEngine(engineOwner.base,engineOwner.root) : undefined;
+  const engine = runtime?.base && Object.hasOwn(plugins,'image-budget') ? imageEngine(runtime.base,runtime.root) : undefined;
   return {entries, options: JSON.stringify({route, plugins, profile, engine})};
 }
 

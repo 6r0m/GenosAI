@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import {createRequire} from 'node:module';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
-import {checkNativeArgs, pluginLaunch, pluginOptions, selectPlugins} from './plugins.js';
+import {checkNativeArgs, compactToolsEntrypoint, pluginLaunch, pluginOptions, selectPlugins} from './plugins.js';
 import {acquireImageEngine,removeImageEngines} from './image-engine.js';
 
 // Pi owns provider compatibility and thinking-level semantics. This file owns only the
@@ -314,7 +314,7 @@ async function project({op, dir, root, secretRoot = path.join(root, "secrets"), 
   const launch = catalogModel
     ? pluginLaunch(plugins, {...catalogModel, baseUrl:selectedProfile.endpoint || catalogModel.baseUrl,
       provider:selectedProfile.provider}, chosen.active,undefined,
-      !setup && engineBase ? {base:engineBase,root} : undefined)
+      !setup ? {base:engineBase,root,cli} : undefined)
     : undefined;
   const lock = path.join(dir, '.agents-sot.lock');
   if(op !== 'validate' && !dryRun) {
@@ -477,11 +477,17 @@ if(process.argv[1] === new URL(import.meta.url).pathname || process.argv[1]?.rep
     if(op==='acquire-plugins') {
       const config = resolveProfiles(input.profiles,true);
       const requested = [input.profiles.plugins ?? {},...Object.values(config?.profiles ?? {}).map(x=>x.plugins)];
-      if(requested.some(plugins=>Object.hasOwn(plugins,'image-budget'))) {
-        if(!cli)throw Error('Pi runtime required to install image-budget; run make install PROVIDER=pi RUNTIME=1');
+      const imageBudget=requested.some(plugins=>Object.hasOwn(plugins,'image-budget'));
+      const compactTools=requested.some(plugins=>Object.hasOwn(plugins,'compact-tools'));
+      if(imageBudget || compactTools) {
+        const plugin=compactTools ? 'compact-tools' : 'image-budget';
+        if(!cli)throw Error('Pi runtime required to install '+plugin+'; run make install PROVIDER=pi RUNTIME=1');
         await verifyCatalog(null,cli,expected);
-        ordinaryDirectory(path.resolve(dir));
-        await acquireImageEngine(path.resolve(dir),input.root,cli);
+        if(compactTools)compactToolsEntrypoint(cli);
+        if(imageBudget) {
+          ordinaryDirectory(path.resolve(dir));
+          await acquireImageEngine(path.resolve(dir),input.root,cli);
+        }
       }
       process.exit(0);
     }

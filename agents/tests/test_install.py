@@ -628,7 +628,9 @@ else: shutil.rmtree(package)
 
     def test_install_lock_matches_pinned_release(self):
         with open(os.path.join(self.copy, 'lifecycle/providers.conf.sh')) as stream:
-            version = re.search(r"^PI_PACKAGE='[^']+@([^']+)'", stream.read(), re.M).group(1)
+            registry = stream.read()
+        version = re.search(r"^PI_PACKAGE='[^']+@([^']+)'", registry, re.M).group(1)
+        plugin_name, plugin_version = re.search(r"^PI_COMPACT_TOOLS_PACKAGE='([^']+)'", registry, re.M).group(1).rsplit('@', 1)
         with open(os.path.join(self.copy, 'providers/pi/runtime/install-lock/package.json')) as stream:
             root = json.load(stream)
         with open(os.path.join(self.copy, 'providers/pi/runtime/install-lock/package-lock.json')) as stream:
@@ -637,13 +639,19 @@ else: shutil.rmtree(package)
         packages = lock['packages']
         self.assertEqual(lock['lockfileVersion'], 3)
         self.assertEqual(root['version'], version)
-        self.assertEqual(root['dependencies'], {name: version})
+        self.assertEqual(root['dependencies'], {name: version, plugin_name: plugin_version})
         self.assertEqual(packages['']['version'], version)
-        self.assertEqual(packages['']['dependencies'], {name: version})
+        self.assertEqual(packages['']['dependencies'], root['dependencies'])
         for entry in (name, '@earendil-works/pi-ai'):
             self.assertEqual(packages['node_modules/'+entry]['version'], version,
                              entry+' must stay on the pinned release; regenerate the install lock after a pin bump')
         self.assertIn('integrity', packages['node_modules/@earendil-works/pi-ai'])
+        plugin = packages['node_modules/' + plugin_name]
+        shared = packages['node_modules/@nicknisi/pi-shared']
+        self.assertEqual(plugin['version'], plugin_version)
+        self.assertEqual(shared['version'], plugin['dependencies']['@nicknisi/pi-shared'])
+        for package in (plugin, shared):
+            self.assertTrue(package['integrity'].startswith('sha512-'))
 
     def test_runtime_upgrade_replaces_stale_pinned_runtime(self):
         self.prepare_runtime()
@@ -782,11 +790,14 @@ else: shutil.rmtree(package)
         result = subprocess.run(['bash', os.path.join(lock_dir, 'generate.sh')], env=env, capture_output=True, text=True, cwd=self.tmp)
         self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
         with open(os.path.join(self.copy, 'lifecycle/providers.conf.sh')) as stream:
-            spec = re.search(r"^PI_PACKAGE='([^']+)'", stream.read(), re.M).group(1)
+            registry = stream.read()
+        spec = re.search(r"^PI_PACKAGE='([^']+)'", registry, re.M).group(1)
+        plugin = re.search(r"^PI_COMPACT_TOOLS_PACKAGE='([^']+)'", registry, re.M).group(1)
         name, version = spec.rsplit('@', 1)
+        plugin_name, plugin_version = plugin.rsplit('@', 1)
         with open(os.path.join(lock_dir, 'package.json')) as stream: derived = json.load(stream)
         self.assertEqual(derived, {'name': 'pi-sot-managed-install', 'version': version, 'private': True,
-                                   'dependencies': {name: version}})
+                                   'dependencies': {name: version, plugin_name: plugin_version}})
         with open(recorded) as stream:
             self.assertEqual(json.load(stream), ['--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'])
 

@@ -70,6 +70,37 @@ function scopedFixture(t) {
  for(const provider of ['deepseek','other'])fs.writeFileSync(path.join(catalog,provider+'.json'),JSON.stringify({models:{a:{id:'a',api:'openai-completions'},b:{id:'b',api:'openai-completions'},flash:{id:'deepseek-flash',api:'openai-completions',contextWindow:1048577}}}));
  return {...o,cli,profileScope:true};
 }
+test('Compact Tools loads only when selected and refuses an unavailable runtime pin',async t=>{
+ const o=scopedFixture(t), profiles=one();
+ profiles.profiles.first.plugins={'compact-tools':{}};
+ profiles.profiles.second={provider:'deepseek',model:'b',credential:'secrets/b.key'};
+ const modules=path.resolve(path.dirname(o.cli),'../../../..');
+ const compact=path.join(modules,'@nicknisi/pi-compact-tools');
+ const shared=path.join(modules,'@nicknisi/pi-shared');
+ const entry=path.join(compact,'index.ts');
+ assert.deepEqual(pluginOptions({'compact-tools':{}}),{'compact-tools':{}});
+ assert.throws(()=>pluginOptions({'compact-tools':{previewLines:3}}),/compact-tools.*option/);
+ await configure({...o,profiles,op:'validate',setup:true});
+ const snapshot=snapshotTree(o.dir);
+ await assert.rejects(configure({...o,profiles}),/compact-tools.*run make install/);
+ assert.deepEqual(snapshotTree(o.dir),snapshot);
+ for(const [dir,name,version,file] of [
+   [compact,'@nicknisi/pi-compact-tools','0.3.5','index.ts'],
+   [shared,'@nicknisi/pi-shared','0.13.0','dist/index.js'],
+ ]) {
+  fs.mkdirSync(path.join(dir,path.dirname(file)),{recursive:true});
+  fs.writeFileSync(path.join(dir,'package.json'),JSON.stringify({name,version}));
+  fs.writeFileSync(path.join(dir,file),'export default function() {}\n');
+ }
+ assert.deepEqual((await configure({...o,profiles})).launch,{entries:[entry],options:''});
+ assert.deepEqual((await configure({...o,profiles,profileId:'second'})).launch,{entries:[],options:''});
+ const protectedState=snapshotTree(o.dir);
+ fs.writeFileSync(path.join(shared,'package.json'),JSON.stringify({name:'@nicknisi/pi-shared',version:'0.0.0'}));
+ await assert.rejects(configure({...o,profiles}),/compact-tools.*run make install/);
+ assert.deepEqual(snapshotTree(o.dir),protectedState);
+ delete profiles.profiles.first.plugins;
+ assert.deepEqual((await configure({...o,profiles})).launch,{entries:[],options:''});
+});
 const retryPolicy={enabled:true,maxRetries:5,baseDelayMs:60000,maxAgentDelayMs:900000};
 test('DeepSeek Flash compaction manages only its calculated reserve',async t=>{
  const o=scopedFixture(t),{agentDir:dir}=await configure(o);

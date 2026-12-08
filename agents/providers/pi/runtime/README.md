@@ -225,10 +225,9 @@ bounded agent retry budget; GenosAI does not add another retry loop.
 
 Runtime acquisition consumes [install-lock](install-lock/package.json): the provider installer copies the
 generated `package.json` and `package-lock.json` into the runtime prefix and runs `npm ci`, so neither the
-CLI release nor the transitive `@earendil-works/pi-ai` capability source floats inside a caret range.
-`PI_PACKAGE` in [the lifecycle configuration](../../../lifecycle/providers.conf.sh) stays the operator
-decision; the lock is its derived artifact. After a pin bump, regenerate it — the generator derives
-`package.json` from `PI_PACKAGE` and lets npm pin the tree:
+CLI release, the transitive `@earendil-works/pi-ai` capability source, or Compact Tools floats inside
+a caret range. [The lifecycle configuration](../../../lifecycle/providers.conf.sh) owns the direct
+package pins. After changing a pin, regenerate the manifest and lock:
 
 ```bash
 bash agents/providers/pi/runtime/install-lock/generate.sh
