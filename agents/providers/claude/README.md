@@ -19,6 +19,10 @@ belongs to Claude Code or to that side, and survives every apply in its position
 (`autoCompactWindow`, idle compaction, pre-computed summaries) is deliberately not owned, so Claude Code's
 model-tuned defaults apply.
 
+The vault filename rules use filesystem-rooted `Read` patterns and cover direct paths from any
+working directory. Shell coverage depends on the commands Claude Code can analyze.
+[Claude Code path matching](https://code.claude.com/docs/en/permissions#how-path-patterns-match)
+
 These are user-level defaults, not each session's effective settings. Something with higher precedence
 still wins for its own sessions:
 

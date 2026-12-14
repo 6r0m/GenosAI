@@ -14,8 +14,9 @@ GATE = ROOT / 'providers/pi/permissions/gate.py'
 CWD = str(ROOT)
 
 
-def call(tool, value, cwd=CWD, env=None):
-    inp = {'command': value} if tool == 'bash' else {'path': value}
+def call(tool, value, cwd=CWD, env=None, **fields):
+    field = 'command' if tool == 'bash' else 'path'
+    inp = {field: value, **fields}
     return subprocess.run([sys.executable, str(GATE)], input=json.dumps(
         {'cwd': cwd, 'event': {'toolName': tool, 'input': inp}}),
         text=True, capture_output=True, env=env)
@@ -33,8 +34,8 @@ class PiGate(unittest.TestCase):
             self.expect('read', os.path.join(base, 'profiles', profile, 'auth.json'), False, env=env)
         self.expect('read', os.path.join(base, 'docs', 'auth-format.md'), True, env=env)
 
-    def expect(self, tool, value, allow, cwd=CWD, env=None):
-        result = call(tool, value, cwd, env)
+    def expect(self, tool, value, allow, cwd=CWD, env=None, **fields):
+        result = call(tool, value, cwd, env, **fields)
         self.assertEqual(result.returncode, 0, result.stderr)
         decision = json.loads(result.stdout)
         self.assertEqual(decision['pi_gate'], 1)
@@ -78,6 +79,27 @@ class PiGate(unittest.TestCase):
         self.expect('bash', 'ssh -i ~/.ssh/id_x host true', True)
         self.expect('write', 'secrets/new.key', False)
         self.expect('edit', '.env', False)
+
+    def test_vault_paths_and_readers(self):
+        for path in ['secrets.yml', 'nested/secrets.yaml', 'vault/secrets-fixture.yml',
+                     r'C:\Repo\vault\SECRETS-FIXTURE.YAML', '.vault_pass_auto',
+                     'vault/.vault_pass.prod']:
+            with self.subTest(path=path):
+                self.expect('read', path, False)
+        for cmd in ['head -c 5 secrets.yml', 'cp vault/secrets-fixture.yaml scratch.yml',
+                    'cat vault/.vault_pass_auto', 'grep -f vault/secrets-fixture.yaml docs/README.md']:
+            with self.subTest(cmd=cmd):
+                self.expect('bash', cmd, False)
+        for path in ['secrets.example.yml', 'secrets.json', 'secrets-fixture.json',
+                     'secretsauce.yaml']:
+            with self.subTest(path=path):
+                self.expect('read', path, True)
+
+    def test_native_grep_checks_path_separately_from_pattern(self):
+        for path, allow in [('docs', True), ('secrets', False), ('vault/secrets.yaml', False)]:
+            with self.subTest(path=path):
+                self.expect('grep', path, allow, pattern='secrets')
+        self.expect('bash', 'grep -rn "secrets" docs', False)
 
     def test_unknown_input(self):
         self.expect('bash', 'echo "unterminated', False)

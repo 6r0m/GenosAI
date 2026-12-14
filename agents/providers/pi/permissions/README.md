@@ -16,7 +16,9 @@ instruction-derived rule families. `powershell` is disabled because these guards
 At session startup the adapter runs forbidden synthetic cases. `/guard-status` in an interactive Pi
 session reports loaded health, interpreter and shell. Missing/failed startup prevents gated calls.
 Credential checks cover the active native directory and sibling managed profiles, including configured
-base locations and native/WSL path spellings; the startup probe includes profile auth paths.
+base locations and native/WSL path spellings. Vault checks match `.vault_pass*`, `secrets.yml`,
+`secrets.yaml`, `secrets-*.yml` and `secrets-*.yaml`. Use a dotted name such as
+`secrets.example.yml` for a public template. The startup probe includes vault and profile auth paths.
 Each call requires a positive marker; denies, missing markers, malformed output, spawn/handler errors
 and timeouts block with a reason. A timeout terminates the spawned shell/interpreter tree and reports
 whether exit was observed. [Adapter tests](../../../tests/providers/pi/adapter.test.js) exercise a real sleeping
@@ -31,6 +33,10 @@ controlled scratch checks. Its output/request limits apply only to acceptance. T
 runner preserves native boundary dispatch and explicitly ends the generation; its transport guard
 refuses extra dispatches. [The acceptance owner](../../../tests/providers/pi/README.md#transport-acceptance)
 owns those limits and native failure controls.
+
+For text searches, enable Pi's native `grep` with `pi-sot --tools +grep` (after `--profile` if
+used). The gate checks its supplied `path` independently of the search pattern. Scope the search to
+known non-sensitive files or directories.
 
 Residuals remain explicit: startup cannot detect a guard that later wrongly allows without error.
 No continuous probing runs. Guards do not inspect scripts, interpreters, `eval`, arbitrary programs,

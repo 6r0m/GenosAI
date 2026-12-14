@@ -153,6 +153,24 @@ class TrackedFile(Base):
         proc = subprocess.run([sys.executable, checker, TRACKED], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stdout)
 
+    def test_vault_deny_rules_survive_native_settings_projection(self):
+        name = "windows" if os.name == "nt" else "wsl"
+        live = self.side(name, self.drifted())
+        side = (name, live)
+        approved = self.plan_id(side)
+        result = self.settings("apply", *self.side_args(side), "--approve", approved)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        with open(live, encoding="utf-8") as stream:
+            deny = json.load(stream)["permissions"]["deny"]
+        required = {
+            "Read(//**/.vault_pass*)",
+            "Read(//**/secrets.yml)",
+            "Read(//**/secrets.yaml)",
+            "Read(//**/secrets-*.yml)",
+            "Read(//**/secrets-*.yaml)",
+        }
+        self.assertEqual(required - set(deny), set())
+
     def test_preflight_refuses_a_tracked_file_without_the_session_warning(self):
         bad = template()
         bad["hooks"].pop("SessionStart", None)

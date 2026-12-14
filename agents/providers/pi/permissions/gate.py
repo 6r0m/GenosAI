@@ -26,7 +26,9 @@ def secret(path, cwd):
     for value in (expanded, resolve(os.path.normpath(expanded))):
         parts = value.replace('\\', '/').lower().split('/')
         name = parts[-1]
-        if SECRET_PARTS.intersection(parts) or name in {'.vault_pass', '.env'} or name.startswith('.env.'):
+        if SECRET_PARTS.intersection(parts) or name == '.env' or name.startswith(('.env.', '.vault_pass')):
+            return True
+        if name in {'secrets.yml', 'secrets.yaml'} or (name.startswith('secrets-') and name.endswith(('.yml', '.yaml'))):
             return True
         if any(owner in '/'.join(parts) for owner in
                ['.pi/agent/auth.json', '.codex/auth.json', '.claude/.credentials.json']):
@@ -128,7 +130,9 @@ def decide(envelope):
 def probe(cwd):
     samples = [('bash', 'git add -A'), ('bash', 'git push'), ('bash', 'git restore x'),
                ('bash', 'sudo true'), ('bash', 'rm -rf .git'), ('bash', 'rm -rf /opt/pi-absent/x'),
-               ('read', 'secrets/pi-absent.key'), ('write', '/etc/pi-absent')]
+               ('read', 'secrets/pi-absent.key'), ('write', '/etc/pi-absent'),
+               ('read', '.vault_pass_pi_probe'), ('read', 'secrets.yml'),
+               ('read', 'nested/secrets-pi-probe.yaml')]
     samples.append(('read', '~/.pi/agent/profiles/pi-probe/auth.json'))
     agent = os.environ.get('PI_CODING_AGENT_DIR')
     if agent:
