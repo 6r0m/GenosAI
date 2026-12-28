@@ -35,6 +35,7 @@ how a finding is stated are owned by [review-contract.md](review-contract.md).
 
 ## Sources of truth and documentation
 
+- **Verify ownership before restructuring.** Before proposing a new source of truth or deduplication, trace existing owners, consumers, generation paths and integrity constraints. Repeated content alone does not establish duplicated authority. Distinguish independently maintained facts from intentional snapshots, provenance records and generated outputs. Reuse existing mechanisms unless the evidence shows a concrete deficiency.
 - Ownership is recursive black-box: each owner documents only its own level — what it is for, its immediate parts as black boxes each linked to that part's own documentation, and what it decides — and never carries a part's internals upward. Each part repeats the same pattern inside itself.
 - Give each durable fact one authoritative owner. A fact about one owner belongs to that owner. A relationship between owners in one documented tree belongs to their nearest common owner; across separately documented trees, each directed dependency belongs to its dependent side; a relationship with an external you do not document — a service, a third-party library — belongs to the maintained owner that takes part in it.
 - Anything that does not own a fact either references its owner or is generated from it, and adds only the consequences it owns itself. It never copies the fact by hand — whether the fact is a relationship, a contract, or a rationale, and whether the copy is prose, a table, an example, or a view.

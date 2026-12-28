@@ -1,6 +1,6 @@
 # Local browser setup
 
-The browser skill consumes optional connection metadata from the AI checkout's
+The default Chrome route consumes optional connection metadata from the AI checkout's
 `config.local.jsonc`. This file is ignored by Git and must contain references only,
 never cookies, tokens, passwords, or exported browser state. Authentication material
 stays with its existing secret-store owner.
@@ -11,7 +11,39 @@ The example leaves the browser disabled. No shared repository catalogue or user-
 variables are needed: installation owns skill links, and the browser owner supplies
 only the connection details required here.
 
-## Locate the configuration
+## Brave on Windows
+
+Use `$drive-browser browser=brave` with a task such as inspecting a video dashboard.
+This supervised route reuses the already running browser. It needs native Windows
+Python with Playwright supporting `no_defaults`. It never uses the Chrome settings below.
+
+1. Confirm the project allows inspection and agree on the sites and account. Explain
+   that approval grants browser-wide control, even though the task is read-only.
+   The operator opens `brave://inspect/#remote-debugging`, enables remote debugging
+   for this instance and supplies the displayed loopback port. Never toggle it for them,
+   scan ports, look in browser profiles or start another instance.
+2. Use the [Brave helper](../scripts/brave_session.py) from the installed skill's
+   `scripts` directory. Tell the operator to approve the expected Brave prompt only.
+   Pass the port as an integer. Keep all reads in one block. This example assumes
+   the operator's `port` and the approved `dashboard_url` are already defined.
+
+   ```python
+   from brave_session import brave_page
+
+   with brave_page(port) as page:
+       page.goto(dashboard_url, wait_until="domcontentloaded")
+       # Verify the expected account and report before reading scoped metrics.
+   ```
+
+3. Use only this new background tab. Never list user tabs, access stored credentials,
+   import or export cookies, or change account state. A missing login or wrong account
+   requires handoff. Disconnect and let the operator use their own tab to sign in.
+   Stop on refusal, timeout or unverifiable ownership.
+4. Leaving the block closes the task tab and disconnects. Remind the operator to
+   turn off remote debugging after use. This requires an open browser and a human
+   approval for each connection. It cannot provide unattended access.
+
+## Locate the Chrome configuration
 
 Resolve the installed skill file to its canonical source before walking its parents.
 Do not use lexical `../../` through a Windows skill junction. With Python on the
@@ -25,7 +57,7 @@ On native Windows, use `python` and a native path. Native junction behavior requ
 native acceptance; a WSL symlink test does not establish it. A project-owned browser
 runbook may instead supply the connection and authentication procedures directly.
 
-## Local connection fields
+## Chrome connection fields
 
 From that checkout, load through `agents/config.py` (its `load()` function returns
 the parsed object alongside the raw bytes; never print either). This owner supports
@@ -50,7 +82,7 @@ absolute native paths for the platform consuming them; cross-platform variants u
 an object keyed by platform. Local commands remain subject to current task authority.
 Do not print the file or copy its values into tracked documentation or diagnostics.
 
-## Connection and session ownership
+## Chrome connection and session ownership
 
 Use Chrome with a dedicated agent profile. Never use the operator's daily profile or
 attach to an endpoint owned by an unrelated integration, even if it is reachable.

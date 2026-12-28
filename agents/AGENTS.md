@@ -20,6 +20,7 @@ whether the task invokes a skill or uses ordinary repository instructions:
 | task | canonical policy |
 |---|---|
 | Engineering investigation, design, implementation, or reliability work | [Engineering change principles](skills/.shared/engineering-change-principles.md) |
+| UI work, including layout fixes, navigation, forms, dialogs and visual direction | Start with [frontend-design](skills/frontend-design/SKILL.md) before proposing a plan, editing or critiquing. Keep the requested task mode. |
 | Technical assessment, review, verification judgment, or completion claims | [Review contract](skills/.shared/review-contract.md) |
 | Creating, placing, restructuring, or writing a durable document | The engineering policy above, [documentation structure](skills/.shared/documentation-structure.md), and [content rules](skills/.shared/content-rules.md) |
 | Writing or editing a code comment | The content policy above |

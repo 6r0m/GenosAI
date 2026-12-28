@@ -64,6 +64,17 @@ class Links(unittest.TestCase):
                 self.assertIn(target, declared, "global instructions must reference the canonical policy")
                 self.assertTrue(os.path.isfile(os.path.join(ST.AGENTS, target)))
 
+    def test_ui_routing_reaches_conditional_guidance_through_the_skill(self):
+        routes = set(ST.links(os.path.join(ST.AGENTS, "AGENTS.md")))
+        entry = "skills/frontend-design/SKILL.md"
+        self.assertIn(entry, routes)
+        references = set(ST.links(os.path.join(ST.AGENTS, entry)))
+        for name in ("journeys", "information-design", "interactions"):
+            with self.subTest(reference=name):
+                target = f"references/{name}.md"
+                self.assertIn(target, references)
+                self.assertNotIn(f"skills/frontend-design/{target}", routes)
+
     def test_every_relative_link_resolves(self):
         for path in ST.markdown_files(ST.AGENTS, include_templates=False):
             for target in ST.links(path):

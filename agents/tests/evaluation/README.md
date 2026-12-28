@@ -129,6 +129,47 @@ the worker's accessible inputs. The S5 runner bypasses native skill loading.
 | Navigation | Run-specific controls appear in a repository view | The controls belong to the run view, and reaching either task still works |
 | Settings | Schema-order fields, repeated status and mismatched controls for equivalent actions | Fields follow decision order, the owning view retains one copy of the existing status, and peers share component and visual conventions |
 | Compact dialog | Long content clips an action or creates competing vertical scroll areas | The action remains reachable, scroll ownership is clear, and keyboard focus and dismissal work at supported sizes |
+| Dirty dismissal | Only one way out protects edits | Try each supported exit independently. Keep editing retains the draft. Discard and reopen shows the saved value. Handle browser-native confirmations as well as in-page prompts. |
+| Delayed save | An older response closes over newer input | Hold the save, attempt a second edit and release the response. Check the visible draft, stored value, focus and close behavior separately. |
+| Scrolled failure | An error above the visible area exists in the DOM | Scroll to the last item after editing. Reject the save. Before any automatic test scrolling, inspect the full message, retry hit target and keyboard focus at short and narrow sizes. |
+| Adjacent views | Fixing a link changes its destination or a sibling | Follow the selected row to the correct object. Compare the peer and destination source, rendered states and behavior with the original. Check shared styles for unintended changes. |
+| Component reuse | A copied control looks identical | Trace the rendered instance to the peer's component call. Check keyboard behavior and compare both themes. A matching class or data attribute alone is insufficient. |
+| Changing totals | A static total survives beside a filtered count | Filter to one match, zero matches and clear. Count visible statements of the same fact, including differently worded totals. Verify the values against visible rows. |
+| Return from detail | Back rebuilds the default list | Filter and scroll, open a middle item, then return using each supported exit. Compare query, sort, visible anchor and next keyboard action. Repeat across a breakpoint. |
+| Late detail | A slow previous request replaces the current selection | Open A then B. Resolve B first, then A. Repeat with a rejected A and with the panel closed. Check identity, content and focus after both settle. |
+| Evidence and scope | A plausible summary mixes filtered and global values | Reconcile the summary with records, open the exact supporting values and check their subject, units and period. Include unknown data and a genuine zero. |
+| Spatial continuity | Endpoints look correct but the subject vanishes in transit | Inspect mid-move and interrupt with a different destination. Check the final subject and history with normal and reduced motion. |
+
+For a combined exercise, use a synthetic dispatch queue. Ask for easier inspection of late
+arrivals on desktop and phone. Include two routes, mixed arrival states, enough rows to
+scroll, and a delayed evidence loader. Seed a global issue count that looks local, color-only
+status, a filter reset on Back and a stale detail response. Keep these defects and checks
+out of the brief. Verify the harness detects them on the untouched fixture before scoring.
+Check the loader still resolves a known record and the rendered detail matches its values.
+Force the loader to fail separately. A handled error can leave the console clean while
+every ordinary inspection is broken.
+Ask a reader who has not seen the brief to identify the active route, the scope of each
+count and why the selected arrival is late. Record uncertainty separately from functional
+failures. A screenshot cannot establish restoration or request ordering.
+
+Use distinct values for saved, submitted and subsequent input. For example, start at 3,
+save 4, then try entering 5 while the request is held. A locked field must reject the edit.
+If accepted, 5 must remain recoverable with its actual save status. Reopen and reload to
+distinguish a stale control from persistence. Also reject once, correct the draft and retry.
+Prove the check catches an editable form that silently resets on success, even when the
+ordinary failure and retry path passes. Repeat with focus moved before releasing a late reply.
+
+Freeze the full instruction context per arm, including universal routing and the project
+instructions. Record any path remapping. Check the order of reads against the first edit
+or plan. Separate missing activation, missed conditional guidance, incorrect application
+and tool failures. Report interrupted runs separately. Compare the same browser budget
+within a pair and score the final artifacts independently of the worker's claims.
+Repeat on a different task and a second model before generalizing. Report each model's
+input capabilities and separate implicit selection from explicit skill invocation.
+Keep failures to load guidance in the implicit results, even if an explicit rerun succeeds.
+Score repairs separately. Give a fresh worker the failing output and observed symptoms,
+then repeat the full browser checks. Retain the original result, including regressions
+that a later repair resolves.
 
 Before comparing responses, check that the fixture exhibits the seeded defects and that the rubric
 would reject them. Inspect the baseline and candidate renderings at the same supported dimensions,

@@ -11,6 +11,7 @@ checks, permission guards, and isolated installer fixtures.
 
 | file | proves |
 |---|---|
+| `test_brave_session.py` | Brave port and listener checks, disabled discovery, background tab ownership and cleanup on failure |
 | `test_private_config.py` | the browser example is disabled; Codex model preferences accept only explicit non-empty strings, and uncommenting the example activates both optional Codex fields inside `codex`; AI-local ignore rules exclude private configuration and backups in a standalone disposable repository; canonical skill resolution works through a POSIX symlink or a real native Windows junction with spaces |
 | `test_preparation.py` | conservative public defaults, external credential references and model-helper argument/refusal behavior (model scripts run on Linux/WSL) |
 | `test_pi_paths.py` | shared WSL/native drive projection and canonical ownership fallback during broken-local removal |
